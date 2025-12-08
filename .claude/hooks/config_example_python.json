@@ -1,0 +1,136 @@
+{
+  "version": "2.0",
+  "description": "Python项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": false,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "python": {
+      "name": "Python项目",
+      "description": "Python/Django/Flask项目",
+      "detection": {
+        "files": ["requirements.txt", "setup.py", "pyproject.toml", "Pipfile"],
+        "keywords": ["Python", "Django", "Flask"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "python-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "python-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "python-build"
+          },
+          {
+            "type": "reminder",
+            "name": "python-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "python-linter": {
+      "name": "Python代码检查",
+      "patterns": ["*.py"],
+      "rules": [
+        {
+          "name": "TODO检查",
+          "pattern": "TODO|FIXME",
+          "type": "simplePattern",
+          "message": "发现 TODO 或 FIXME 注释"
+        },
+        {
+          "name": "密码检查",
+          "pattern": "(password|pwd|secret)\\s*=\\s*[\"'][^\"']+[\"']",
+          "type": "simplePattern",
+          "message": "检测到硬编码的密码"
+        },
+        {
+          "name": "Print语句检查",
+          "pattern": "print\\(",
+          "type": "simplePattern",
+          "message": "发现 print 语句，建议使用 logging"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "python-checks": {
+      "name": "Python语法检查",
+      "commands": [
+        {
+          "name": "语法检查",
+          "command": "python",
+          "args": ["-m", "py_compile", "{file}"],
+          "ignoreError": false
+        }
+      ]
+    },
+    "python-build": {
+      "name": "Python项目检查",
+      "commands": [
+        {
+          "name": "依赖检查",
+          "command": "pip",
+          "args": ["check"],
+          "ignoreError": true
+        },
+        {
+          "name": "代码格式化检查",
+          "command": "black",
+          "args": ["--check", "."],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "python-best-practices": {
+      "name": "Python最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "代码规范",
+          "items": [
+            "遵循 PEP 8 代码风格",
+            "使用 typing 进行类型注解",
+            "避免使用 * 导入"
+          ]
+        },
+        {
+          "title": "安全性",
+          "items": [
+            "不要硬编码敏感信息",
+            "使用 .env 文件管理环境变量",
+            "启用 SQL 注入防护"
+          ]
+        },
+        {
+          "title": "性能",
+          "items": [
+            "使用列表推导式而不是循环",
+            "合理使用生成器",
+            "避免不必要的全局变量"
+          ]
+        }
+      ]
+    }
+  }
+}

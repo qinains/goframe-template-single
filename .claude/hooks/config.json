@@ -1,0 +1,1341 @@
+{
+  "version": "1.0",
+  "description": "通用项目类型和检查配置",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": true,
+    "fileAnalysis": true,
+    "gitIntegration": false,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true,
+    "skillActivation": true
+  },
+  "projectTypes": {
+    "goframe": {
+      "name": "GoFrame项目",
+      "description": "基于GoFrame框架的Go项目",
+      "detection": {
+        "files": ["go.mod"],
+        "patterns": ["github.com/gogf/gf/v2"],
+        "keywords": ["GoFrame", "gf"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "goframe-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          },
+          {
+            "type": "conditional",
+            "name": "api-doc-check",
+            "condition": {
+              "pathPattern": "controller/**/*"
+            }
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "project-checks"
+          },
+          {
+            "type": "reminder",
+            "name": "goframe-best-practices"
+          }
+        ]
+      }
+    },
+    "go": {
+      "name": "Go项目",
+      "description": "标准Go项目",
+      "detection": {
+        "files": ["go.mod"],
+        "exclude": ["github.com/gogf/gf"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "go-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "project-checks"
+          }
+        ]
+      }
+    },
+    "react": {
+      "name": "React项目",
+      "description": "React前端项目",
+      "detection": {
+        "files": ["package.json"],
+        "patterns": ["react"],
+        "keywords": ["React", "JSX"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "react-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "npm-build"
+          }
+        ]
+      }
+    },
+    "vue": {
+      "name": "Vue项目",
+      "description": "Vue前端项目",
+      "detection": {
+        "files": ["package.json", "vite.config.js", "vue.config.js"],
+        "patterns": ["vue"],
+        "keywords": ["Vue"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "vue-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "npm-build"
+          }
+        ]
+      }
+    },
+    "python": {
+      "name": "Python项目",
+      "description": "Python项目",
+      "detection": {
+        "files": ["requirements.txt", "setup.py", "pyproject.toml", "Pipfile"],
+        "keywords": ["Python"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "python-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "python-checks"
+          }
+        ]
+      }
+    },
+    "node": {
+      "name": "Node.js项目",
+      "description": "Node.js后端项目",
+      "detection": {
+        "files": ["package.json"],
+        "exclude": ["react", "vue"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "node-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "npm-checks"
+          }
+        ]
+      }
+    },
+    "rust": {
+      "name": "Rust项目",
+      "description": "Rust项目",
+      "detection": {
+        "files": ["Cargo.toml"],
+        "keywords": ["Rust"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "rust-linter"
+          },
+          {
+            "type": "command",
+            "name": "file-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "cargo-checks"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "goframe-linter": {
+      "name": "GoFrame代码检查",
+      "patterns": ["*.go"],
+      "rules": [
+        {
+          "name": "错误处理检查",
+          "pattern": ",\\s*err\\s*:=\\s*[^;]+$",
+          "type": "errorHandling",
+          "message": "第%d行: 可能的未处理错误，应该检查 err 并使用 gerror.Wrap()"
+        },
+        {
+          "name": "日志使用检查",
+          "pattern": "fmt\\.Print",
+          "type": "simplePattern",
+          "message": "建议使用 g.Log() 而不是 fmt.Println()，使用结构化日志"
+        },
+        {
+          "name": "GoFrame版本检查",
+          "pattern": "\"github.com/gogf/gf\"",
+          "type": "simplePattern",
+          "message": "建议使用 v2 版本: \"github.com/gogf/gf/v2\""
+        },
+        {
+          "name": "Context传递检查",
+          "pattern": "func\\s+\\w+\\([^)]*\\)\\s*(?:\\*\\w+)?\\s*{",
+          "type": "contextUsage",
+          "message": "第%d行: 建议在方法中传递 Context 参数作为第一个参数"
+        },
+        {
+          "name": "DAO操作检查 - 直接数据库访问",
+          "pattern": "g\\.DB\\(\\)\\.",
+          "type": "simplePattern",
+          "message": "不建议直接使用 g.DB()，请使用 dao.Table 方法"
+        },
+        {
+          "name": "DAO操作检查 - 硬编码字段名",
+          "pattern": "\\.Where\\([^,]*\\\"[^\\\"]+\\\"",
+          "type": "simplePattern",
+          "message": "不建议硬编码字段名，请使用 dao.Table.Columns().FieldName"
+        },
+        {
+          "name": "DAO操作检查 - Map操作",
+          "pattern": "g\\.Map{|map\\[string\\]interface\\{\\}",
+          "type": "simplePattern",
+          "message": "不建议使用 map[string]interface{}，请使用 DO 结构体"
+        },
+        {
+          "name": "事务处理检查",
+          "pattern": "g\\.DB\\(\\)\\.Transaction",
+          "type": "simplePattern",
+          "message": "建议使用 dao.Table.Transaction() 而不是 g.DB().Transaction()"
+        },
+        {
+          "name": "错误处理检查 - errcode",
+          "pattern": "errors\\.New|fmt\\.Errorf|gerror\\.(?:New|Wrap)",
+          "type": "simplePattern",
+          "message": "建议使用 errcode.New(ctx, errcode.Xxx) 创建支持国际化的错误"
+        },
+        {
+          "name": "国际化检查 - 硬编码字符串",
+          "pattern": "return.*\\\"[^\"]+\\\"[^,]*[,)]",
+          "type": "simplePattern",
+          "message": "用户可见的字符串建议使用国际化，通过 errcode 支持多语言"
+        },
+        {
+          "name": "配置访问检查 - 直接访问",
+          "pattern": "dao\\.Config\\.",
+          "type": "simplePattern",
+          "message": "不建议直接访问 dao.Config，请使用 service.Config() 服务"
+        },
+        {
+          "name": "状态字段检查 - 硬编码值",
+          "pattern": "Status:\\s*\\d+",
+          "type": "simplePattern",
+          "message": "不建议硬编码状态值，请使用 consts.XXXStatus 常量"
+        },
+        {
+          "name": "分页检查 - 手动计算",
+          "pattern": "\\.Offset\\(.*\\)\\.Limit\\(",
+          "type": "simplePattern",
+          "message": "建议使用 Page() 方法而不是手动 Offset/Limit"
+        },
+        {
+          "name": "JOIN操作检查 - 硬编码表名",
+          "pattern": "\\.Join\\([^,]*\\\"[^\\\"]+\\\"",
+          "type": "simplePattern",
+          "message": "建议使用 dao.Table.Table() 和 WherePrefix() 方法"
+        },
+        {
+          "name": "Service层检查 - 缺少Ctx",
+          "pattern": "func\\s+\\(s\\s*\\*\\w+\\)\\s+\\w+\\([^c][^o]*[^n]*[^t]*[^e]*[^x]*[^t]*",
+          "type": "simplePattern",
+          "message": "Service方法应该将 context.Context 作为第一个参数"
+        },
+        {
+          "name": "Controller层检查 - 错误响应",
+          "pattern": "return.*nil,\\s*err",
+          "type": "simplePattern",
+          "message": "Controller层应该使用 utility.JsonExit() 返回标准化响应"
+        }
+      ]
+    },
+    "go-linter": {
+      "name": "Go代码检查",
+      "patterns": ["*.go"],
+      "rules": [
+        {
+          "name": "错误处理检查",
+          "pattern": ",\\s*err\\s*:=\\s*[^;]+$",
+          "type": "errorHandling",
+          "message": "第%d行: 可能的未处理错误"
+        },
+        {
+          "name": "日志使用检查",
+          "pattern": "fmt\\.Print",
+          "type": "simplePattern",
+          "message": "建议使用 log 而不是 fmt.Println()"
+        }
+      ]
+    },
+    "react-linter": {
+      "name": "React代码检查",
+      "patterns": ["*.jsx", "*.tsx"],
+      "rules": [
+        {
+          "name": "Hook使用检查",
+          "pattern": "useState|useEffect",
+          "type": "simplePattern",
+          "message": "发现 React Hook 使用"
+        }
+      ]
+    },
+    "vue-linter": {
+      "name": "Vue代码检查",
+      "patterns": ["*.vue"],
+      "rules": [
+        {
+          "name": "组件命名检查",
+          "pattern": "<script setup",
+          "type": "simplePattern",
+          "message": "发现 Vue Composition API 使用"
+        }
+      ]
+    },
+    "python-linter": {
+      "name": "Python代码检查",
+      "patterns": ["*.py"],
+      "rules": [
+        {
+          "name": "TODO检查",
+          "pattern": "TODO|FIXME",
+          "type": "simplePattern",
+          "message": "发现 TODO 或 FIXME 注释"
+        }
+      ]
+    },
+    "node-linter": {
+      "name": "Node.js代码检查",
+      "patterns": ["*.js"],
+      "rules": [
+        {
+          "name": "Console检查",
+          "pattern": "console\\.",
+          "type": "simplePattern",
+          "message": "发现 console 使用，生产环境请移除"
+        }
+      ]
+    },
+    "rust-linter": {
+      "name": "Rust代码检查",
+      "patterns": ["*.rs"],
+      "rules": [
+        {
+          "name": "Unsafe检查",
+          "pattern": "unsafe\\s+",
+          "type": "simplePattern",
+          "message": "发现 unsafe 代码块"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "file-checks": {
+      "name": "文件检查",
+      "description": "基于文件类型的命令检查",
+      "configFile": "checks.json"
+    },
+    "project-checks": {
+      "name": "项目构建检查",
+      "description": "项目级别的构建和依赖检查",
+      "configFile": "checks.json"
+    },
+    "api-doc-check": {
+      "name": "API文档检查",
+      "type": "apiDoc",
+      "apiPatterns": ["controller/**/*", "api/**/*"],
+      "message": "检测到API文件，建议生成文档"
+    },
+    "npm-build": {
+      "name": "NPM构建",
+      "commands": [
+        {
+          "name": "安装依赖",
+          "command": "npm",
+          "args": ["install"],
+          "ignoreError": false
+        },
+        {
+          "name": "类型检查",
+          "command": "npm",
+          "args": ["run", "type-check"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "构建",
+          "command": "npm",
+          "args": ["run", "build"],
+          "ignoreError": false,
+          "skipIfMissing": true
+        }
+      ]
+    },
+    "npm-checks": {
+      "name": "NPM检查",
+      "commands": [
+        {
+          "name": "安全审计",
+          "command": "npm",
+          "args": ["audit"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "python-checks": {
+      "name": "Python检查",
+      "commands": [
+        {
+          "name": "依赖安装",
+          "command": "pip",
+          "args": ["install", "-r", "requirements.txt"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "语法检查",
+          "command": "python",
+          "args": ["-m", "py_compile", "{file}"],
+          "ignoreError": false
+        }
+      ]
+    },
+    "cargo-checks": {
+      "name": "Cargo检查",
+      "commands": [
+        {
+          "name": "格式检查",
+          "command": "rustfmt",
+          "args": ["--check", "{file}"],
+          "ignoreError": true
+        },
+        {
+          "name": "Clippy检查",
+          "command": "cargo",
+          "args": ["clippy"],
+          "ignoreError": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "goframe-best-practices": {
+      "name": "GoFrame最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "DAO操作规范（强制）",
+          "items": [
+            "必须使用 dao.Table.Columns() 而不是硬编码字段名",
+            "禁止使用 map[string]interface{}，必须使用 DO/Entity 结构体",
+            "所有操作必须包含 .Ctx(ctx)",
+            "事务必须使用 dao.Table.Transaction()",
+            "关键查询必须实现缓存策略",
+            "JOIN操作必须使用 WherePrefix() 和 FieldsPrefix()",
+            "分页必须使用 Page() 而不是手动 Offset/Limit"
+          ]
+        },
+        {
+          "title": "错误处理规范",
+          "items": [
+            "使用 errcode.New(ctx, errcode.Xxx) 创建支持国际化的错误",
+            "错误码按模块分组定义在 internal/logic/errcode/errcode.go",
+            "Controller层使用 utility.JsonExit() 返回响应，中间件自动处理国际化",
+            "所有错误必须记录到日志，用户可见消息必须国际化"
+          ]
+        },
+        {
+          "title": "国际化(i18n)规范",
+          "items": [
+            "用户可见的字符串必须使用 errcode 支持多语言",
+            "错误消息使用占位符格式: {1}, {2} 或 %s, %d",
+            "翻译文件位于 manifest/i18n/ 目录，按语言分文件",
+            "支持语言检测: URL参数 > 请求头 > Accept-Language > Cookie",
+            "数据库翻译带1小时缓存，提升性能"
+          ]
+        },
+        {
+          "title": "Service层规范",
+          "items": [
+            "Service结构体使用 's' 前缀（如 sUser）",
+            "必须在 init() 中注册: service.RegisterXxx(New())",
+            "所有方法第一个参数必须是 context.Context",
+            "使用 service.Config() 访问配置，禁止直接访问 dao.Config"
+          ]
+        },
+        {
+          "title": "状态字段规范",
+          "items": [
+            "必须使用 consts.XXXStatus 类型而不是 int8",
+            "成功状态统一为 80，失败/取消状态统一为 99",
+            "禁止硬编码状态值，必须使用常量",
+            "数据库配置键必须使用 camelCase 格式"
+          ]
+        },
+        {
+          "title": "API设计规范",
+          "items": [
+            "嵌入结构体使用指针类型 (*Struct)",
+            "可选字段使用指针类型以区分零值和未设置",
+            "Header参数使用 in:\"header\" 标签",
+            "API结构体使用 XxxReq/XxxRes 格式"
+          ]
+        },
+        {
+          "title": "数据库设计规范",
+          "items": [
+            "所有字段必须 NOT NULL 并设置默认值",
+            "ID字段使用 BIGINT(20) UNSIGNED",
+            "JSON/TEXT字段在MySQL中不能有默认值",
+            "每个字段必须有 COMMENT 注释",
+            "状态字段使用 TINYINT 并在注释中说明值映射"
+          ]
+        }
+      ]
+    },
+    "dao-patterns": {
+      "name": "DAO模式提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "查询操作示例",
+          "items": [
+            "var entity *entity.User",
+            "err := dao.User.Ctx(ctx).Where(do.User{Id: userId}).Scan(&entity)",
+            "使用 Entity 结构体接收查询结果"
+          ]
+        },
+        {
+          "title": "写入操作示例",
+          "items": [
+            "_, err := dao.User.Ctx(ctx).Data(do.User{...}).Insert()",
+            "使用 DO 结构体进行写入操作"
+          ]
+        },
+        {
+          "title": "事务示例",
+          "items": [
+            "err := dao.User.Transaction(ctx, func(ctx context.Context, tx gdb.TX) error {",
+            "  return nil",
+            "})"
+          ]
+        }
+      ]
+    },
+    "security-reminder": {
+      "name": "安全提醒",
+      "type": "simple",
+      "message": "请确保代码中没有硬编码的密钥或敏感信息，使用环境变量管理敏感配置"
+    },
+    "performance-tips": {
+      "name": "性能优化提示",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "缓存策略",
+          "items": [
+            "关键查询使用 Cache() 方法",
+            "缓存时间建议 2-12 小时",
+            "使用有意义的缓存键名"
+          ]
+        },
+        {
+          "title": "查询优化",
+          "items": [
+            "避免 N+1 查询问题",
+            "使用 JOIN 减少查询次数",
+            "合理使用索引"
+          ]
+        }
+      ]
+    }
+  },
+  "skillRules": {
+    "version": "2.0",
+    "description": "增强的技能激活规则系统，支持文件触发器和强制执行机制",
+    "globalSettings": {
+      "enableFileTriggers": true,
+      "enableContentAnalysis": true,
+      "enableSessionTracking": true,
+      "defaultEnforcement": "suggest",
+      "maxActiveSkills": 5,
+      "skillConflictResolution": "priority"
+    },
+    "enforcementTypes": {
+      "suggest": "技能建议出现但不阻止执行",
+      "block": "需要先使用技能才能继续（防护栏）",
+      "warn": "显示警告但允许继续",
+      "silent": "静默激活，不显示提示"
+    },
+    "priorityLevels": {
+      "critical": "最高 - 匹配时总是触发",
+      "high": "重要 - 大多数匹配时触发",
+      "medium": "中等 - 明确匹配时触发",
+      "low": "可选 - 仅在显式匹配时触发"
+    },
+    "skills": {
+      "skill-developer": {
+        "type": "meta",
+        "enforcement": "suggest",
+        "priority": "medium",
+        "weight": 60,
+        "category": "meta",
+        "description": "元技能，用于创建和管理Claude Code技能",
+        "tags": ["Claude Code", "技能开发", "自动化", "工具", "hook"],
+        "promptTriggers": {
+          "keywords": [
+            "skill system", "create skill", "add skill", "skill triggers",
+            "skill rules", "hook system", "skill development", "skill-rules.json",
+            "技能系统", "创建技能", "技能触发", "hook机制", "自动化"
+          ],
+          "intentPatterns": [
+            "(how do|how does|explain).*?skill",
+            "(create|add|modify|build).*?skill",
+            "skill.*?(work|trigger|activate|system)",
+            "(怎么|如何).*?技能",
+            "(创建|开发|配置).*?(skill|hook|自动化)"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            ".claude/skills/**/*.md",
+            ".claude/agents/**/*.md",
+            ".claude/hooks/**/*",
+            "skill-rules.json",
+            "config.json"
+          ],
+          "pathExclusions": [
+            "**/*.tmp",
+            "**/.git/**"
+          ],
+          "contentPatterns": [
+            "frontmatter:",
+            "triggers:",
+            "enforcement:",
+            "@agent"
+          ]
+        }
+      },
+      "backend-dev-guidelines": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 90,
+        "category": "development",
+        "description": "GoFrame后端开发最佳实践，涵盖分层架构、API设计、数据库操作等",
+        "tags": ["后端", "GoFrame", "API", "数据库", "架构", "Go"],
+        "promptTriggers": {
+          "keywords": [
+            "backend", "后端", "controller", "logic", "dao", "service",
+            "goframe", "gf", "api", "数据库", "缓存", "架构",
+            "服务器", "接口开发", "微服务", "业务逻辑", "路由"
+          ],
+          "intentPatterns": [
+            "(创建|新增|实现|编写).*?(控制器|逻辑层|DAO|API接口|Service)",
+            "(设计|架构|规划).*?(后端|系统|服务|微服务)",
+            "(怎么|如何|最佳实践).*?(后端开发|API设计|GoFrame)",
+            "build (controller|logic|dao|api|service)",
+            "implement (backend|server|service|goframe)",
+            "develop (restful|api|endpoint)"
+          ],
+          "contextKeywords": [
+            "请求处理", "响应格式", "错误处理", "日志记录",
+            "数据验证", "权限控制", "事务处理", "中间件"
+          ],
+          "excludeKeywords": [
+            "frontend", "前端", "ui", "页面", "组件"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "api/controller/**/*.go",
+            "internal/logic/**/*.go",
+            "internal/service/**/*.go",
+            "internal/dao/**/*.go",
+            "internal/model/**/*.go",
+            "**/*controller.go",
+            "**/*logic.go",
+            "**/*service.go",
+            "**/*dao.go"
+          ],
+          "pathExclusions": [
+            "**/*_test.go",
+            "**/*.pb.go",
+            "**/mock/**"
+          ],
+          "contentPatterns": [
+            "package\\s+(controller|logic|service|dao)",
+            "func\\s+.*Controller\\s*\\(",
+            "ctx\\s+context\\.Context",
+            "g\\.DB\\(\\)|dao\\.",
+            "utility\\.JsonExit|errcode\\."
+          ]
+        },
+        "relatedSkills": [
+          "goframe-crud", "goframe-database", "api-design",
+          "error-tracking", "security-best-practices"
+        ]
+      },
+      "frontend-dev-guidelines": {
+        "type": "guardrail",
+        "enforcement": "block",
+        "priority": "critical",
+        "weight": 100,
+        "category": "development",
+        "description": "Vue3 + UnoCSS前端开发指南，包含组合式API、TypeScript、原子化CSS等",
+        "tags": ["前端", "Vue3", "UnoCSS", "TypeScript", "UI", "组件"],
+        "promptTriggers": {
+          "keywords": [
+            "frontend", "前端", "vue", "vue3", "component", "ui",
+            "用户界面", "页面", "样式", "组件化", "状态管理",
+            "typescript", "tsx", "响应式", "交互", "unocss"
+          ],
+          "intentPatterns": [
+            "(创建|开发|实现).*?(组件|页面|界面|UI)",
+            "(设计|构建).*?(前端|用户界面|交互)",
+            "(怎么|如何|最佳实践).*?(前端开发|Vue3|组件设计)",
+            "create (component|page|ui)",
+            "design (frontend|interface|ux)",
+            "implement (vue|vue3|component|unocss)"
+          ],
+          "contextKeywords": [
+            "props", "state", "hooks", "生命周期", "路由",
+            "样式", "动画", "表单", "列表", "模态框", "pinia"
+          ],
+          "excludeKeywords": [
+            "backend", "后端", "服务端", "数据库"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "frontend/**/*.vue",
+            "frontend/**/*.ts",
+            "frontend/**/*.tsx",
+            "src/**/*.vue",
+            "src/**/*.ts",
+            "src/**/*.tsx"
+          ],
+          "pathExclusions": [
+            "**/*.test.ts",
+            "**/*.spec.ts",
+            "**/dist/**",
+            "**/node_modules/**"
+          ],
+          "contentPatterns": [
+            "<script setup>",
+            "import.*from.*vue",
+            "defineComponent",
+            "unocss",
+            "@unocss/"
+          ]
+        },
+        "blockMessage": "⚠️ 阻止 - 需要前端开发指南\n\n📋 必需操作：\n1. 使用 Skill 工具: 'frontend-dev-guidelines'\n2. 检查 Vue3 + UnoCSS 最佳实践\n3. 确认 TypeScript 和组合式API使用\n4. 检查样式规范\n\n原因：确保前端代码质量和规范性\n文件: {file_path}\n\n💡 提示: 添加 '// @skip-frontend-validation' 跳过检查",
+        "skipConditions": {
+          "sessionSkillUsed": true,
+          "fileMarkers": [
+            "@skip-frontend-validation"
+          ],
+          "envOverride": "SKIP_FRONTEND_GUIDELINES"
+        },
+        "relatedSkills": [
+          "error-tracking", "testing-strategy", "performance-optimization"
+        ]
+      },
+      "goframe-crud": {
+        "type": "generator",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 95,
+        "category": "development",
+        "description": "GoFrame CRUD模块快速生成器，基于项目实际架构生成完整的增删改查功能",
+        "tags": ["GoFrame", "CRUD", "代码生成", "增删改查", "GF", "自动化"],
+        "promptTriggers": {
+          "keywords": [
+            "crud", "增删改查", "代码生成", "自动生成", "模块生成",
+            "goframe crud", "gf crud", "快速生成", "模块开发", "脚手架"
+          ],
+          "intentPatterns": [
+            "(生成|创建).*?(CRUD|增删改查|模块)",
+            "快速.*?(开发|生成).*?(模块|功能)",
+            "auto.*?(generate|create).*?(crud|module|scaffold)",
+            "build (crud|module|scaffold)",
+            "generate.*?(controller|logic|dao)"
+          ],
+          "contextKeywords": [
+            "控制器", "逻辑层", "DAO层", "API", "路由", "Service"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "api/controller/**",
+            "internal/logic/**",
+            "internal/service/**",
+            "internal/dao/**"
+          ],
+          "contentPatterns": [
+            "Need CRUD",
+            "TODO: CRUD",
+            "Auto generate"
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "goframe-database", "api-design"
+        ]
+      },
+      "goframe-database": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 90,
+        "category": "development",
+        "description": "GoFrame数据库操作专家，专注于DAO设计、查询优化和事务管理",
+        "tags": ["GoFrame", "DAO", "ORM", "数据库", "事务", "查询优化"],
+        "promptTriggers": {
+          "keywords": [
+            "goframe database", "gf dao", "gdb", "orm", "事务",
+            "查询", "模型", "DAO设计", "数据库操作", "缓存",
+            "transaction", "join", "where", "scan"
+          ],
+          "intentPatterns": [
+            "(使用|实现).*?(DAO|ORM|事务).*?GoFrame",
+            "goFrame.*?(数据库|查询|模型|缓存)",
+            "gf.*?(db|dao|gdb|transaction)",
+            "optimize.*?(query|database)"
+          ],
+          "contextKeywords": [
+            "g.DB", "Model", "Where", "Order", "Limit",
+            "Scan", "Count", "Insert", "Update", "Delete",
+            "Cache", "Transaction", "Join"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "internal/dao/**/*.go",
+            "internal/model/**/*",
+            "**/*dao.go"
+          ],
+          "contentPatterns": [
+            "dao\\.",
+            "g\\.DB\\(",
+            "\\.Where|\\.Order|\\.Limit",
+            "\\.Scan|\\.Count",
+            "Transaction",
+            "Cache\\("
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "database-design", "error-tracking"
+        ]
+      },
+      "route-tester": {
+        "type": "testing",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 85,
+        "category": "testing",
+        "description": "GoFrame项目路由测试指南，使用基于OAuth2 JWT的认证测试方法",
+        "tags": ["路由测试", "API测试", "接口测试", "GoFrame", "JWT", "认证测试"],
+        "promptTriggers": {
+          "keywords": [
+            "路由测试", "api测试", "接口测试", "路由验证",
+            "route test", "api test", "endpoint test",
+            "认证测试", "权限测试", "401", "403", "jwt",
+            "oauth", "cookie", "token", "auth"
+          ],
+          "intentPatterns": [
+            "(测试|验证).*?(路由|接口|API)",
+            "怎么.*?(测试|调试).*?(接口|路由|认证)",
+            "(test|verify).*?(route|api|endpoint)",
+            "debug (route|api|auth|jwt)",
+            "authentication.*?test"
+          ],
+          "contextKeywords": [
+            "http", "request", "response", "header", "token",
+            "authentication", "authorization", "middleware",
+            "cookie", "session", "login"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "api/router/**/*.go",
+            "test/**/*_test.go",
+            "**/test_*.go"
+          ],
+          "contentPatterns": [
+            "router\\.",
+            "app\\.(Get|Post|Put|Delete)",
+            "middleware",
+            "jwt",
+            "auth"
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "goframe-testing", "error-tracking"
+        ]
+      },
+      "error-tracking": {
+        "type": "guardrail",
+        "enforcement": "block",
+        "priority": "critical",
+        "weight": 100,
+        "category": "quality",
+        "description": "GoFrame项目的错误追踪和性能监控指南，所有错误必须被正确捕获和记录",
+        "tags": ["错误处理", "日志", "监控", "调试", "异常", "追踪"],
+        "promptTriggers": {
+          "keywords": [
+            "错误", "异常", "日志", "调试", "bug", "监控",
+            "error", "exception", "log", "debug", "panic",
+            "错误处理", "异常捕获", "性能监控", "错误追踪",
+            "errcode", "gerror", "g.Log"
+          ],
+          "intentPatterns": [
+            "(处理|捕获|记录).*?(错误|异常|日志)",
+            "(怎么|如何).*?(调试|排查|解决).*?(问题|错误)",
+            "(handle|catch|log).*?(error|exception)",
+            "fix (bug|error|issue)",
+            "error.*?tracking"
+          ],
+          "contextKeywords": [
+            "try-catch", "错误信息", "堆栈", "日志级别",
+            "性能监控", "告警", "追踪", "sentry"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "**/*.go"
+          ],
+          "contentPatterns": [
+            "err\\s*:=",
+            "return.*err",
+            "panic",
+            "errors\\.",
+            "fmt\\.Errorf",
+            "gerror\\.",
+            "errcode\\."
+          ]
+        },
+        "blockMessage": "⚠️ 阻止 - 需要错误处理指南\n\n📋 必需操作：\n1. 使用 Skill 工具: 'error-tracking'\n2. 检查错误是否被正确处理\n3. 确认使用 errcode 创建国际化错误\n4. 验证日志记录\n\n原因：确保所有错误都被正确捕获和处理\n文件: {file_path}\n\n💡 提示: 添加 '// @skip-error-check' 跳过检查",
+        "skipConditions": {
+          "sessionSkillUsed": true,
+          "fileMarkers": [
+            "@skip-error-check"
+          ],
+          "envOverride": "SKIP_ERROR_TRACKING"
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "frontend-dev-guidelines",
+          "testing-strategy", "performance-optimization"
+        ]
+      },
+      "goframe-testing": {
+        "type": "testing",
+        "enforcement": "suggest",
+        "priority": "medium",
+        "weight": 80,
+        "category": "testing",
+        "description": "GoFrame测试专家，提供单元测试、接口测试和性能测试的最佳实践",
+        "tags": ["测试", "单元测试", "集成测试", "GoFrame", "Testify"],
+        "promptTriggers": {
+          "keywords": [
+            "goframe test", "gf测试", "单元测试", "接口测试",
+            "性能测试", "测试用例", "test case", "go test",
+            "testify", "mock", "assert", "coverage"
+          ],
+          "intentPatterns": [
+            "(编写|创建).*?(测试|test).*?GoFrame",
+            "goFrame.*?(测试|test)",
+            "(unit|integration|performance).*?test",
+            "write.*?test.*?case"
+          ],
+          "contextKeywords": [
+            "assert", "mock", "testify", "go test",
+            "测试覆盖率", "测试框架", "测试工具", "benchmark"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "**/*_test.go",
+            "test/**/*.go"
+          ],
+          "contentPatterns": [
+            "func\\s+Test",
+            "t\\.Testing|testing\\.T",
+            "assert\\.",
+            "mock\\.",
+            " testify"
+          ]
+        },
+        "relatedSkills": [
+          "route-tester", "testing-strategy", "error-tracking"
+        ]
+      },
+      "performance-optimization": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "medium",
+        "weight": 75,
+        "category": "optimization",
+        "description": "性能优化和调优指南，包含缓存策略、并发处理、数据库优化等",
+        "tags": ["性能", "优化", "缓存", "并发", "异步", "调优"],
+        "promptTriggers": {
+          "keywords": [
+            "performance", "性能", "optimize", "优化", "cache", "缓存",
+            "concurrency", "并发", "异步", "高性能", "慢", "卡顿",
+            "性能调优", "系统优化", "响应时间", "吞吐量", "瓶颈"
+          ],
+          "intentPatterns": [
+            "(优化|改进|提升).*?(性能|速度|响应)",
+            "(解决|处理).*?(慢|卡顿|性能问题|瓶颈)",
+            "(implement|add).*?(cache|缓存|并发|异步)",
+            "(optimize|speed up|improve).*?(performance|response)"
+          ],
+          "contextKeywords": [
+            "内存", "CPU", "连接池", "批处理", "分页",
+            "索引优化", "查询优化", "负载均衡", "redis"
+          ]
+        },
+        "relatedSkills": [
+          "database-design", "backend-dev-guidelines",
+          "goframe-database", "error-tracking"
+        ]
+      },
+      "security-best-practices": {
+        "type": "guardrail",
+        "enforcement": "block",
+        "priority": "critical",
+        "weight": 95,
+        "category": "security",
+        "description": "安全开发和防护措施指南，包含认证授权、数据加密、XSS防护等",
+        "tags": ["安全", "认证", "授权", "加密", "防护", "漏洞"],
+        "promptTriggers": {
+          "keywords": [
+            "security", "安全", "auth", "authentication", "认证",
+            "authorization", "授权", "加密", "密码", "权限",
+            "防护", "xss", "csrf", "sql注入", "安全漏洞",
+            "jwt", "oauth", "token", "session", "cookie"
+          ],
+          "intentPatterns": [
+            "(保护|加固).*?(系统|应用|API)",
+            "(实现|添加).*?(认证|授权|安全)",
+            "(修复|处理).*?(安全.*?问题|漏洞)",
+            "(secure|protect).*?(application|api|system)",
+            "prevent (xss|csrf|injection)"
+          ],
+          "contextKeywords": [
+            "密码策略", "数据脱敏", "访问控制", "防火墙",
+            "安全审计", "渗透测试", " vulnerability"
+          ]
+        },
+        "blockMessage": "⚠️ 阻止 - 需要安全指南\n\n📋 必需操作：\n1. 使用 Skill 工具: 'security-best-practices'\n2. 检查安全漏洞和风险\n3. 确认认证和授权实现\n4. 验证数据保护措施\n\n原因：确保应用安全性\n文件: {file_path}\n\n💡 提示: 添加 '// @skip-security' 跳过检查",
+        "skipConditions": {
+          "sessionSkillUsed": true,
+          "fileMarkers": [
+            "@skip-security"
+          ],
+          "envOverride": "SKIP_SECURITY"
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "error-tracking",
+          "database-design", "api-design"
+        ]
+      },
+      "api-design": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 85,
+        "category": "development",
+        "description": "API设计和接口开发指南，包含RESTful设计、版本管理、文档生成等",
+        "tags": ["API", "REST", "RESTful", "接口设计", "文档", "OpenAPI"],
+        "promptTriggers": {
+          "keywords": [
+            "api", "接口", "rest", "restful", "endpoint",
+            "文档", "swagger", "openapi", "接口设计",
+            "api文档", "版本管理", "接口规范", "postman"
+          ],
+          "intentPatterns": [
+            "(设计|创建).*?(API|接口|端点)",
+            "(生成|编写).*?(API.*?文档)",
+            "(implement|build).*?(restful|REST)",
+            "versioning.*?(api|接口)",
+            "design.*?api.*?documentation"
+          ],
+          "contextKeywords": [
+            "HTTP", "JSON", "XML", "状态码",
+            "请求方法", "参数校验", "响应格式", "header"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "api/**/*.go",
+            "docs/api/**/*",
+            "**/*api*.md"
+          ],
+          "contentPatterns": [
+            "@author",
+            "@accept",
+            "@param",
+            "@return",
+            "router\\.",
+            "gin\\.|echo\\."
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "route-tester",
+          "database-design", "security-best-practices"
+        ]
+      },
+      "i18n-internationalization": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 85,
+        "category": "development",
+        "description": "GoFrame国际化(i18n)开发指南，包含多语言错误消息、翻译管理、语言检测等",
+        "tags": ["国际化", "i18n", "多语言", "翻译", "errcode", "本地化"],
+        "promptTriggers": {
+          "keywords": [
+            "i18n", "国际化", "多语言", "翻译", "translation",
+            "中文", "英文", "en", "zh", "language", "locale",
+            "errcode", "manifest/i18n", "Accept-Language"
+          ],
+          "intentPatterns": [
+            "(实现|添加).*?(多语言|国际化|i18n)",
+            "(翻译|translation).*?(错误|消息|文本)",
+            "怎么.*?(切换|检测).*?(语言|language)",
+            "(implement|add).*?(i18n|internationalization)"
+          ],
+          "contextKeywords": [
+            "语言检测", "翻译文件", "多语言支持", "本地化"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "manifest/i18n/**/*",
+            "internal/logic/errcode/**/*"
+          ],
+          "contentPatterns": [
+            "errcode\\.",
+            "i18n\\.T",
+            "gctx\\.GetLang"
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "error-tracking",
+          "frontend-dev-guidelines"
+        ]
+      },
+      "testing-strategy": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "medium",
+        "weight": 70,
+        "category": "testing",
+        "description": "测试策略和质量保证指南，包含TDD、测试金字塔、CI/CD等",
+        "tags": ["测试", "TDD", "质量保证", "CI/CD", "测试策略"],
+        "promptTriggers": {
+          "keywords": [
+            "test", "测试", "unit test", "单元测试",
+            "integration test", "集成测试", "tdd",
+            "mock", "assert", "测试覆盖率", "质量保证",
+            "bdd", "验收测试", "自动化测试"
+          ],
+          "intentPatterns": [
+            "(编写|创建).*?(测试|用例)",
+            "(怎么|如何).*?(测试|TDD|测试驱动)",
+            "(improve|increase).*?(test.*?coverage|测试覆盖率)",
+            "(write|create).*?test",
+            "test.*?strategy"
+          ],
+          "contextKeywords": [
+            "测试金字塔", "BDD", "验收测试",
+            "自动化测试", "持续集成", "ci/cd"
+          ]
+        },
+        "relatedSkills": [
+          "goframe-testing", "route-tester",
+          "error-tracking", "performance-optimization"
+        ]
+      },
+      "devops-deployment": {
+        "type": "domain",
+        "enforcement": "suggest",
+        "priority": "low",
+        "weight": 60,
+        "category": "operations",
+        "description": "DevOps和部署运维指南，包含Docker、K8s、CI/CD、监控等",
+        "tags": ["DevOps", "部署", "Docker", "Kubernetes", "CI/CD", "运维"],
+        "promptTriggers": {
+          "keywords": [
+            "deploy", "deployment", "部署", "devops",
+            "ci/cd", "docker", "kubernetes", "k8s",
+            "monitoring", "监控", "运维", "发布",
+            "容器化", "编排", "自动扩缩", "服务发现"
+          ],
+          "intentPatterns": [
+            "(部署|发布).*?(应用|系统)",
+            "(搭建|配置).*?(CI/CD|流水线)",
+            "(监控|日志).*?(生产|运行时)",
+            "(containerize|dockerize).*?(application)"
+          ],
+          "contextKeywords": [
+            "镜像", "容器", "pod", "service", "ingress",
+            "负载均衡", "服务发现", "配置中心"
+          ]
+        },
+        "relatedSkills": [
+          "performance-optimization", "error-tracking"
+        ]
+      },
+      "code-architecture-reviewer": {
+        "type": "review",
+        "enforcement": "suggest",
+        "priority": "medium",
+        "weight": 75,
+        "category": "quality",
+        "description": "代码架构审查专家，审查代码的最佳实践遵循性、架构一致性和系统集成",
+        "tags": ["代码审查", "架构", "质量", "最佳实践", "重构"],
+        "promptTriggers": {
+          "keywords": [
+            "review", "审查", "architecture", "架构",
+            "refactor", "重构", "code quality",
+            "best practices", "design patterns"
+          ],
+          "intentPatterns": [
+            "(审查|检查).*?(代码|架构)",
+            "(重构|优化).*?(代码|设计)",
+            "review.*?(code|architecture)",
+            "refactor.*?(implementation|design)"
+          ]
+        },
+        "relatedSkills": [
+          "backend-dev-guidelines", "frontend-dev-guidelines",
+          "performance-optimization", "security-best-practices"
+        ]
+      },
+      "documentation-architect": {
+        "type": "documentation",
+        "enforcement": "suggest",
+        "priority": "low",
+        "weight": 65,
+        "category": "documentation",
+        "description": "创建、更新或增强代码库的文档，包括开发者文档、README文件、API文档等",
+        "tags": ["文档", "README", "API文档", "文档生成", "知识管理"],
+        "promptTriggers": {
+          "keywords": [
+            "documentation", "文档", "readme", "api doc",
+            "guide", "教程", "manual", "文档生成"
+          ],
+          "intentPatterns": [
+            "(创建|编写|更新).*?(文档|readme|指南)",
+            "(生成).*?(api.*?文档)",
+            "create.*?(documentation|guide)"
+          ]
+        },
+        "relatedSkills": [
+          "api-design", "backend-dev-guidelines"
+        ]
+      },
+      "auto-error-resolver": {
+        "type": "automation",
+        "enforcement": "suggest",
+        "priority": "high",
+        "weight": 85,
+        "category": "automation",
+        "description": "自动修复TypeScript和Go编译错误，支持GoFrame + Vue3项目",
+        "tags": ["自动修复", "错误", "TypeScript", "Go", "编译"],
+        "promptTriggers": {
+          "keywords": [
+            "fix error", "修复错误", "compile error", "编译错误",
+            "typescript error", "go error", "lint error"
+          ],
+          "intentPatterns": [
+            "(修复|解决).*?(错误|编译|lint)",
+            "fix.*?(compile|type|lint).*?error"
+          ]
+        },
+        "fileTriggers": {
+          "pathPatterns": [
+            "**/*.go",
+            "**/*.ts",
+            "**/*.tsx"
+          ],
+          "contentPatterns": [
+            "error:",
+            "undefined",
+            "cannot find",
+            "missing"
+          ]
+        },
+        "relatedSkills": [
+          "error-tracking", "backend-dev-guidelines",
+          "frontend-dev-guidelines"
+        ]
+      }
+    }
+  }
+}

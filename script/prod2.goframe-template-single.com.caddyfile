@@ -1,0 +1,19 @@
+prod2.goframe-template-single.com {
+    # 使用路由匹配，顺序很重要
+    @goRoutes {
+        path / /api/* /assets/* /static/*
+    }
+    handle @goRoutes {
+        reverse_proxy http://localhost:48090 {
+            header_up Connection ""
+            header_up X-Real-IP {remote}
+            header_up Host {upstream_hostport}
+            header_up Authorization {http.request.header.Authorization}
+            
+            transport http {
+                read_timeout 86400s
+                dial_timeout 60s
+            }
+        }
+    }
+}

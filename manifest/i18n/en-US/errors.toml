@@ -1,0 +1,218 @@
+# Error Messages Translation - English
+# Common Errors
+"common.success" = "Operation successful"
+"common.error" = "Operation failed"
+"common.failed" = "Operation failed"
+"common.invalidParams" = "Invalid request parameters"
+"common.notFound" = "Resource not found"
+"common.alreadyExists" = "Resource already exists"
+"common.permissionDenied" = "Permission denied"
+"common.internalError" = "Internal server error"
+
+# Authentication related
+"auth.loginSuccess" = "Login successful"
+"auth.loginFailed" = "Login failed"
+"auth.usernameRequired" = "Username is required"
+"auth.passwordRequired" = "Password is required"
+"auth.invalidCredentials" = "Invalid username/email/mobile or password"
+"auth.userNotFound" = "User not found"
+"auth.userDisabled" = "User account is disabled"
+"auth.tokenExpired" = "Login expired, please login again"
+"auth.tokenInvalid" = "Invalid login token"
+"auth.registerSuccess" = "Registration successful"
+"auth.usernameExists" = "Username already exists"
+"auth.emailExists" = "Email already exists"
+
+# User related
+"user.createSuccess" = "User created successfully"
+"user.updateSuccess" = "User updated successfully"
+"user.deleteSuccess" = "User deleted successfully"
+"user.notFound" = "User not found"
+"user.alreadyExists" = "User already exists"
+
+# Role related
+"role.createSuccess" = "Role created successfully"
+"role.updateSuccess" = "Role updated successfully"
+"role.deleteSuccess" = "Role deleted successfully"
+"role.notFound" = "Role not found"
+"role.alreadyExists" = "Role already exists"
+
+# Permission related
+"permission.checkSuccess" = "Permission check successful"
+"permission.checkFailed" = "Permission check failed"
+"permission.denied" = "Permission denied"
+
+# Casbin related
+"casbin.initSuccess" = "Casbin initialized successfully"
+"casbin.initFailed" = "Casbin initialization failed"
+"casbin.policyAdded" = "Policy added successfully"
+"casbin.policyRemoved" = "Policy removed successfully"
+"casbin.policyExists" = "Policy already exists"
+
+# Configuration related
+"config.getSuccess" = "Configuration retrieved successfully"
+"config.setSuccess" = "Configuration set successfully"
+"config.deleteSuccess" = "Configuration deleted successfully"
+"config.cacheCleared" = "Configuration cache cleared"
+"config.keyRequired" = "Configuration key is required"
+"config.groupRequired" = "Configuration group is required"
+
+# Email related
+"email.sendSuccess" = "Email sent successfully"
+"email.sendFailed" = "Email send failed"
+"email.verificationCodeSent" = "Verification code sent to your email"
+"email.verificationCodeExpired" = "Email verification code expired"
+"email.verificationCodeInvalid" = "Email verification code invalid"
+"email.sendTooFrequently" = "Email sent too frequently, please try again later"
+"email.tooManyFailures" = "Too many email verification failures"
+"email.configIncomplete" = "Email configuration incomplete"
+"email.configNotFound" = "Email configuration not found"
+"email.getConfigFailed" = "Failed to get email configuration"
+"email.checkConfigFailed" = "Failed to check email configuration"
+"email.templateRenderFailed" = "Email template render failed"
+"email.disabled" = "Email service is disabled"
+
+# SMS related
+"sms.sendSuccess" = "SMS sent successfully"
+"sms.sendFailed" = "SMS send failed"
+"sms.verificationCodeSent" = "Verification code sent to your phone"
+"sms.verificationCodeExpired" = "SMS verification code expired"
+"sms.verificationCodeInvalid" = "SMS verification code invalid"
+"sms.sendTooFrequently" = "SMS sent too frequently, please try again later"
+"sms.tooManyFailures" = "Too many SMS verification failures"
+"sms.configIncomplete" = "SMS configuration incomplete"
+"sms.configNotFound" = "SMS configuration not found"
+"sms.getConfigFailed" = "Failed to get SMS configuration"
+"sms.checkConfigFailed" = "Failed to check SMS configuration"
+"sms.disabled" = "SMS service is disabled"
+
+# Product related
+"Product insufficient stock" = "Product insufficient stock"
+"Product not found" = "Product not found"
+"Product disabled" = "Product disabled"
+"Product SKU not found" = "Product SKU not found"
+"Product create failed" = "Product create failed"
+"Product update failed" = "Product update failed"
+"Invalid parameter" = "Invalid parameter"
+"Product status invalid" = "Product status invalid"
+"Product out of stock" = "Product out of stock"
+"Product code exists" = "Product code exists"
+"Product category not found" = "Product category not found"
+"Product business type invalid" = "Product business type invalid"
+"Product delete forbidden" = "Product delete forbidden"
+"Product not available" = "Product not available"
+
+# Shopping cart related
+"Add to cart failed" = "Add to cart failed"
+"Cart item not found" = "Cart item not found"
+"Cart permission denied" = "Cart permission denied"
+"Cart item added failed" = "Cart item added failed"
+"Cart item update failed" = "Cart item update failed"
+"Cart item remove failed" = "Cart item remove failed"
+"Cart clear failed" = "Cart clear failed"
+"Cart list failed" = "Cart list failed"
+"Cart create failed" = "Cart create failed"
+"Cart not found" = "Cart not found"
+"Cart calculate failed" = "Cart calculate failed"
+"Cart update failed" = "Cart update failed"
+
+# Coupon related
+"Coupon not found" = "Coupon not found"
+"Coupon apply failed" = "Coupon apply failed"
+"Coupon expired" = "Coupon expired"
+"Coupon already used" = "Coupon already used"
+"Coupon usage limit reached" = "Coupon usage limit reached"
+"Coupon exhausted" = "Coupon exhausted"
+
+# OAuth2 related
+"Invalid client credentials" = "Invalid client credentials"
+"Unsupported grant type" = "Unsupported grant type"
+"Invalid request" = "Invalid request"
+"Invalid scope" = "Invalid scope"
+
+# Permission related
+"Permission not found" = "Permission not found"
+"Policy already exists" = "Policy already exists"
+"Role already exists" = "Role already exists"
+"Casbin initialization failed" = "Casbin initialization failed"
+"Role not found" = "Role not found"
+
+# Payment related
+"Payment not found" = "Payment not found"
+"Payment order not found" = "Payment order not found"
+"Payment process failed" = "Payment process failed"
+"Refund failed" = "Refund failed"
+"Payment timeout" = "Payment timeout"
+"Payment cancel failed" = "Payment cancel failed"
+"Payment configuration error" = "Payment configuration error"
+
+# Order related
+"Order create failed" = "Order create failed"
+"Order not found" = "Order not found"
+
+# System related
+"System error" = "System error"
+
+# GoFrame Standard Error Codes
+"Invalid Parameter" = "Invalid Parameter"
+"Internal Server Error" = "Internal Server Error"
+"Not Found" = "Not Found"
+"Not Authorized" = "Not Authorized"
+"Unknown" = "Unknown"
+
+# Cron related
+"cron.taskNotFound" = "Cron task not found"
+"cron.taskStartFailed" = "Cron task start failed"
+"cron.taskStopFailed" = "Cron task stop failed"
+"cron.taskAlreadyRunning" = "Cron task is already running"
+"cron.taskNotRunning" = "Cron task is not running"
+"cron.taskDisabled" = "Cron task is disabled and cannot be executed"
+"cron.taskTypeUnknown" = "Unknown task type"
+
+# Payment related
+"payment.configIncomplete" = "Payment configuration is incomplete"
+"payment.recordNotFound" = "Payment record not found"
+"payment.statusInvalid" = "Current payment status does not allow refund"
+"payment.refundAmountInvalid" = "Refund amount cannot be greater than payment amount"
+"payment.orderMismatch" = "Order number does not match"
+"payment.methodNotSupported" = "Unsupported payment method"
+"payment.providerNotSupported" = "Unsupported payment provider"
+"payment.refundNotSupported" = "Refund function is not yet available, please contact customer service"
+"payment.signatureInvalid" = "Payment signature verification failed"
+"payment.webhookFailed" = "Webhook signature verification failed"
+
+# User authentication related
+"user.notLoggedIn" = "User not logged in"
+"admin.notLoggedIn" = "Admin not logged in"
+"auth.verificationCodeExpired" = "Verification code has expired or does not exist"
+"auth.verificationCodeInvalid" = "Invalid verification code"
+"auth.verificationCodeTooFrequent" = "Verification code sent too frequently, please try again later"
+"auth.verificationCodeTooManyFailures" = "Too many verification failures, please try again later"
+
+# Inventory alert related
+"inventory.alertNotFound" = "Inventory alert not found"
+"inventory.noAlertSelected" = "Please select an alert to process"
+"inventory.alertInfoNotFound" = "Alert information not found"
+
+# Configuration related
+"config.keyEmpty" = "Configuration key cannot be empty"
+"config.groupEmpty" = "Configuration group cannot be empty"
+
+# Promotion related
+"promotion.notFound" = "Promotion not found"
+"promotion.inputEmpty" = "Input parameters cannot be empty"
+"promotion.productIdEmpty" = "Product ID cannot be empty"
+
+# General business related
+"common.targetTypeNotSupported" = "Unsupported target type"
+"shipping.companyNotSupported" = "Unsupported shipping company"
+"shipping.recordNotFound" = "Shipping record not found"
+"dataQuality.typeNotSupported" = "Unsupported data quality issue type"
+"i18n.translationDataNotFound" = "Translation data not found"
+
+# Placeholder Translation Examples
+"user.welcome" = "Welcome {0}, you have successfully logged into the system"
+"product.stock.low" = "Product {0} stock is insufficient, current stock: {1}"
+"order.created" = "Order {0} created successfully, estimated delivery in {1} days"
+"validation.failed" = "{0} field validation failed: {1}"
+"password.requirement" = "Password length must be {0}-{1} characters"

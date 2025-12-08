@@ -1,0 +1,148 @@
+{
+  "version": "2.0",
+  "description": "Go项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": false,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "go": {
+      "name": "Go项目",
+      "description": "标准Go项目",
+      "detection": {
+        "files": ["go.mod"],
+        "exclude": ["github.com/gogf/gf"],
+        "keywords": ["Go", "Golang"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "go-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "go-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "go-build"
+          },
+          {
+            "type": "reminder",
+            "name": "go-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "go-linter": {
+      "name": "Go代码检查",
+      "patterns": ["*.go"],
+      "rules": [
+        {
+          "name": "错误处理检查",
+          "pattern": ",\\s*err\\s*:=\\s*[^;]+$",
+          "type": "errorHandling",
+          "message": "第%d行: 可能的未处理错误"
+        },
+        {
+          "name": "函数命名检查",
+          "pattern": "^\\s*func\\s+[a-z][a-zA-Z0-9_]*\\s*\\(",
+          "type": "commentCheck",
+          "message": "第%d行: 公开函数名应大写开头且缺少注释说明"
+        },
+        {
+          "name": "Var声明检查",
+          "pattern": "\\bvar\\s+",
+          "type": "simplePattern",
+          "message": "检测到 var 声明，建议使用 := 或 const"
+        },
+        {
+          "name": "包级别变量检查",
+          "pattern": "^\\s*var\\s+[A-Z]",
+          "type": "simplePattern",
+          "message": "包级别变量应避免大写开头"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "go-checks": {
+      "name": "Go文件检查",
+      "commands": [
+        {
+          "name": "格式检查",
+          "command": "gofmt",
+          "args": ["-l", "{file}"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "go-build": {
+      "name": "Go项目构建",
+      "commands": [
+        {
+          "name": "编译检查",
+          "command": "go",
+          "args": ["build", "./..."],
+          "ignoreError": false
+        },
+        {
+          "name": "测试运行",
+          "command": "go",
+          "args": ["test", "./..."],
+          "ignoreError": true
+        },
+        {
+          "name": "代码检查",
+          "command": "go",
+          "args": ["vet", "./..."],
+          "ignoreError": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "go-best-practices": {
+      "name": "Go最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "代码风格",
+          "items": [
+            "使用 gofmt 格式化代码",
+            "遵循 Go 的命名约定",
+            "避免不必要的变量"
+          ]
+        },
+        {
+          "title": "错误处理",
+          "items": [
+            "总是处理返回的错误",
+            "避免使用 panic",
+            "使用 errors.Wrap 添加上下文"
+          ]
+        },
+        {
+          "title": "并发",
+          "items": [
+            "不要共享内存，要通过通信共享",
+            "使用 select 处理多个 channel",
+            "避免在闭包中错误使用循环变量"
+          ]
+        }
+      ]
+    }
+  }
+}

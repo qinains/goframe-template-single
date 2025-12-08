@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="goframe-template-single API配置" />
+    <title>goframe-template-single API配置</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.27.0/swagger-ui.min.css" />
+    <style>
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #666666;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .api-config {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .api-config h2 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #495057;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .api-config h2 i {
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #495057;
+            font-size: 0.9rem;
+        }
+
+        input {
+            width: 96%;
+            padding: 10px;
+            background: #ffffff;
+            border: 1px solid #ced4da;
+            border-radius: 6px;
+            color: #495057;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #007bff, #0056b3);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff6b6b;
+        }
+
+        .status-dot.active {
+            background: #51cf66;
+        }
+
+        .swagger-container {
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+            border: 1px solid #e9ecef;
+        }
+
+        #swagger-ui {
+            padding: 15px;
+            min-height: 500px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid #007bff;
+            border: 1px solid #e9ecef;
+        }
+
+        .info-box h3 {
+            margin-bottom: 12px;
+            color: #007bff;
+        }
+
+        .info-box ul {
+            padding-left: 25px;
+            line-height: 1.8;
+        }
+
+        .info-box li {
+            margin-bottom: 10px;
+        }
+
+        .prewrap {
+            white-space: pre-wrap;
+        }
+
+        .api-url-config {
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .input-group {
+                min-width: 100%;
+            }
+
+            header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="api-config">
+            <h2 onclick="toggleApiConfig()" style="cursor: pointer;">
+                <i id="config-icon">🔑</i> <span id="config-title">goframe-template-single API配置</span>
+                <span id="toggle-icon" style="margin-left: auto; font-size: 1.2rem;">▼</span>
+            </h2>
+
+            <div id="config-content">
+
+                <div class="form-group">
+                    <label for="envSelect">测试环境</label>
+                    <select id="envSelect" onchange="switchEnvironment()"
+                        style="width: 100%; padding: 10px 12px; background: #ffffff; border: 1px solid #ced4da; border-radius: 6px; color: #495057; font-size: 0.95rem;">
+                        <option value="dev">开发环境 (Development)</option>
+                        <option value="test">测试环境 (Test)</option>
+                        <option value="staging">预发布环境 (Staging)</option>
+                        <option value="prod">生产环境 (Production)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="langSelect">语言设置 (Language)</label>
+                    <select id="langSelect" onchange="switchLanguage()"
+                        style="width: 100%; padding: 10px 12px; background: #ffffff; border: 1px solid #ced4da; border-radius: 6px; color: #495057; font-size: 0.95rem;">
+                        <option value="zh-CN">中文 (简体)</option>
+                        <option value="en-US">English (US)</option>
+                    </select>
+                </div>
+
+                <div class="api-url-config">
+                    <div class="input-group">
+                        <label for="apiUrl">Swagger 文档 URL</label>
+                        <input type="text" id="apiUrl" style="width:98%" value="/swagger/"
+                            placeholder="输入 Swagger 文档 URL">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="clientId">Client Id</label>
+                        <input type="text" id="clientId" placeholder="输入您的Client Id">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="clientSecret">Client Secret</label>
+                        <input type="password" id="clientSecret" placeholder="输入您的Client Secret">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="user">User</label>
+                        <input type="text" id="user" placeholder="输入用户标识">
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="saveCredentials()">
+                        <i>💾</i> 保存凭证
+                    </button>
+                    <button class="btn-secondary" onclick="getToken()">
+                        <i>🔑</i> 获取Token
+                    </button>
+                    <button class="btn-danger" onclick="clearCredentials()">
+                        <i>🗑️</i> 清除凭证
+                    </button>
+                </div>
+
+                <div class="status-indicator">
+                    <div class="status-dot" id="status-dot"></div>
+                    <span id="status-text">未配置API凭证</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="accessToken">Access Token</label>
+                    <input type="text" id="accessToken" placeholder="获取到的访问令牌将显示在这里">
+                    <button class="btn-secondary" onclick="copyToken()" style="margin-top: 5px;">
+                        <i>📋</i> 复制Token
+                    </button>
+                </div>
+
+                <div class="info-box">
+                    <h3>Token信息</h3>
+                    <div id="token-info" class="prewrap">等待获取Token...</div>
+                </div>
+
+                <div class="info-box">
+                    <h3>使用说明</h3>
+                    <ul>
+                        <li>输入client ID、Secret和User，点击"保存凭证"将它们存储在浏览器中并自动获取Token</li>
+                        <li>保存凭证后会自动获取Token，无需手动点击"获取Token"</li>
+                        <li>页面刷新后会自动重新获取Token（如果凭证已保存）</li>
+                        <li>所有API请求都会自动添加Authorization: Bearer &lt;token&gt;头和X-Language头</li>
+                        <li>Token值会自动保存到localStorage，下次访问时自动填充</li>
+                        <li>语言设置会保存到当前环境，切换环境时会自动加载对应语言设置</li>
+                        <li>清除凭证将删除本地存储的所有凭证信息，语言设置会重置为中文</li>
+                        <li>Token信息显示在凭证配置区域下方，包含当前语言设置</li>
+                        <li>可以修改Swagger文档URL以加载不同的API文档</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="swagger-container">
+        <div id="swagger-ui"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.27.0/swagger-ui-bundle.js" crossorigin></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+
+    <script>
+        // 环境配置数据
+        const environments = {
+            dev: {
+                name: '开发环境',
+                apiUrl: '/api.json',
+                clientId: '',
+                clientSecret: '',
+                user: '',
+                accessToken: '',
+                language: 'zh-CN'
+            },
+            test: {
+                name: '测试环境',
+                apiUrl: 'http://test.goframe-template-single.com/api.json',
+                clientId: '',
+                clientSecret: '',
+                user: '',
+                accessToken: '',
+                language: 'zh-CN'
+            },
+            staging: {
+                name: '预发布环境',
+                apiUrl: 'http://staging.goframe-template-single.com/api.json',
+                clientId: '',
+                clientSecret: '',
+                user: '',
+                accessToken: '',
+                language: 'zh-CN'
+            },
+            prod: {
+                name: '生产环境',
+                apiUrl: 'http://prod.goframe-template-single.com/api.json',
+                clientId: '',
+                clientSecret: '',
+                user: '',
+                accessToken: '',
+                language: 'zh-CN'
+            }
+        };
+
+        let currentEnv = 'dev';
+
+        // 切换API配置面板
+        function toggleApiConfig() {
+            const content = document.getElementById('config-content');
+            const icon = document.getElementById('toggle-icon');
+            const title = document.getElementById('config-title');
+            const configIcon = document.getElementById('config-icon');
+
+            const isCollapsed = content.style.display === 'none';
+
+            if (isCollapsed) {
+                content.style.display = 'block';
+                icon.textContent = '▼';
+                title.textContent = 'goframe-template-single API配置';
+                configIcon.textContent = '🔑';
+                localStorage.setItem('apiConfigCollapsed', 'false');
+            } else {
+                content.style.display = 'none';
+                icon.textContent = '▶';
+                title.textContent = 'goframe-template-single API配置';
+                configIcon.textContent = '⚡';
+                localStorage.setItem('apiConfigCollapsed', 'true');
+            }
+        }
+
+        // 切换环境
+        function switchEnvironment() {
+            const envSelect = document.getElementById('envSelect');
+            const selectedEnv = envSelect.value;
+
+            // 保存当前环境的配置
+            if (currentEnv && environments[currentEnv]) {
+                environments[currentEnv].apiUrl = document.getElementById('apiUrl').value;
+                environments[currentEnv].clientId = document.getElementById('clientId').value;
+                environments[currentEnv].clientSecret = document.getElementById('clientSecret').value;
+                environments[currentEnv].user = document.getElementById('user').value;
+                environments[currentEnv].accessToken = document.getElementById('accessToken').value;
+                environments[currentEnv].language = document.getElementById('langSelect').value;
+            }
+
+            // 切换到新环境
+            currentEnv = selectedEnv;
+            const env = environments[currentEnv];
+
+            // 更新表单值
+            document.getElementById('apiUrl').value = env.apiUrl;
+            document.getElementById('clientId').value = env.clientId;
+            document.getElementById('clientSecret').value = env.clientSecret;
+            document.getElementById('user').value = env.user;
+            document.getElementById('accessToken').value = env.accessToken || '';
+            document.getElementById('langSelect').value = env.language || 'zh-CN';
+
+            // 保存环境配置到localStorage
+            localStorage.setItem('swagger_environments', JSON.stringify(environments));
+            localStorage.setItem('swagger_currentEnv', currentEnv);
+
+            updateStatus();
+
+            // 如果有token，重新初始化Swagger UI
+            if (env.accessToken) {
+                initSwagger();
+            }
+        }
+
+        // 切换语言
+        function switchLanguage() {
+            const langSelect = document.getElementById('langSelect');
+            const selectedLang = langSelect.value;
+
+            // 保存当前环境的语言设置
+            if (currentEnv && environments[currentEnv]) {
+                environments[currentEnv].language = selectedLang;
+                // 保存到localStorage
+                localStorage.setItem('swagger_environments', JSON.stringify(environments));
+            }
+
+            // 保存全局语言设置
+            localStorage.setItem('swagger_language', selectedLang);
+
+            // 显示消息
+            const langName = selectedLang === 'zh-CN' ? '中文' : 'English';
+            showMessage(`语言已切换到 ${langName}`, 'success');
+
+            // 重新初始化Swagger UI以应用新语言
+            initSwagger();
+        }
+
+        // 从localStorage加载保存的凭证
+        function loadCredentials() {
+            const isCollapsed = localStorage.getItem('apiConfigCollapsed') === 'true';
+
+            // 加载环境配置
+            const savedEnvironments = localStorage.getItem('swagger_environments');
+            const savedCurrentEnv = localStorage.getItem('swagger_currentEnv');
+
+            if (savedEnvironments) {
+                try {
+                    const parsedEnvs = JSON.parse(savedEnvironments);
+                    Object.assign(environments, parsedEnvs);
+                } catch (e) {
+                    console.log('环境配置解析失败:', e);
+                }
+            }
+
+            if (savedCurrentEnv && environments[savedCurrentEnv]) {
+                currentEnv = savedCurrentEnv;
+            }
+
+            // 设置环境选择器
+            document.getElementById('envSelect').value = currentEnv;
+
+            // 加载当前环境的配置
+            const env = environments[currentEnv];
+            document.getElementById('apiUrl').value = env.apiUrl;
+            document.getElementById('clientId').value = env.clientId;
+            document.getElementById('clientSecret').value = env.clientSecret;
+            document.getElementById('user').value = env.user;
+            document.getElementById('accessToken').value = env.accessToken || '';
+            document.getElementById('langSelect').value = env.language || 'zh-CN';
+
+            // 恢复配置面板状态
+            const content = document.getElementById('config-content');
+            const icon = document.getElementById('toggle-icon');
+            const title = document.getElementById('config-title');
+            const configIcon = document.getElementById('config-icon');
+
+            if (isCollapsed) {
+                content.style.display = 'none';
+                icon.textContent = '▶';
+                title.textContent = 'goframe-template-single API配置';
+                configIcon.textContent = '⚡';
+            } else {
+                content.style.display = 'block';
+                icon.textContent = '▼';
+                title.textContent = 'goframe-template-single API配置';
+                configIcon.textContent = '🔑';
+            }
+
+            updateStatus();
+        }
+
+        // 保存凭证到localStorage
+        function saveCredentials() {
+            const clientId = document.getElementById('clientId').value;
+            const clientSecret = document.getElementById('clientSecret').value;
+            const user = document.getElementById('user').value;
+            const apiUrl = document.getElementById('apiUrl').value;
+            const accessToken = document.getElementById('accessToken').value;
+            const language = document.getElementById('langSelect').value;
+
+            if (clientId && clientSecret && user) {
+                // 保存到当前环境
+                environments[currentEnv].clientId = clientId;
+                environments[currentEnv].clientSecret = clientSecret;
+                environments[currentEnv].user = user;
+                environments[currentEnv].apiUrl = apiUrl;
+                environments[currentEnv].accessToken = accessToken;
+                environments[currentEnv].language = language;
+
+                // 保存到localStorage
+                localStorage.setItem('swagger_environments', JSON.stringify(environments));
+                localStorage.setItem('swagger_currentEnv', currentEnv);
+
+                updateStatus();
+                showMessage('凭证已保存到 ' + environments[currentEnv].name + '！正在获取Token...', 'success');
+
+                // 自动获取Token
+                setTimeout(() => {
+                    getToken();
+                }, 500);
+            } else {
+                showMessage('请填写Client Id、Secret和User！', 'error');
+            }
+        }
+
+        // 清除保存的凭证
+        function clearCredentials() {
+            // 清除当前环境的凭证
+            environments[currentEnv].clientId = '';
+            environments[currentEnv].clientSecret = '';
+            environments[currentEnv].user = '';
+            environments[currentEnv].accessToken = '';
+            environments[currentEnv].language = 'zh-CN'; // 重置为默认语言
+
+            // 更新表单
+            document.getElementById('clientId').value = '';
+            document.getElementById('clientSecret').value = '';
+            document.getElementById('user').value = '';
+            document.getElementById('accessToken').value = '';
+            document.getElementById('langSelect').value = 'zh-CN';
+
+            // 保存到localStorage
+            localStorage.setItem('swagger_environments', JSON.stringify(environments));
+
+            updateStatus();
+            showMessage('凭证已清除！', 'success');
+        }
+
+        // 获取Token
+        function getToken() {
+            const env = environments[currentEnv];
+            if (!env.clientId || !env.clientSecret || !env.user) {
+                showMessage('请先填写Client Id、Secret和User并保存！', 'error');
+                return;
+            }
+
+            const tokenInfo = document.getElementById('token-info');
+            tokenInfo.innerHTML = '正在获取Token...';
+
+            // 构造获取Token的请求
+            const formData = new FormData();
+            formData.append('grantType', 'clientCredentials');
+            formData.append('clientId', env.clientId);
+            formData.append('clientSecret', env.clientSecret);
+            formData.append('user', env.user);
+
+            fetch('/api/v1/auth/oauth2/token', {
+                method: 'POST',
+                headers: {
+                    'Accept': 'application/json',
+                },
+                body: new URLSearchParams(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.code === 0) {
+                        // 保存token到环境和输入框
+                        environments[currentEnv].accessToken = data.data.accessToken;
+                        document.getElementById('accessToken').value = data.data.accessToken;
+
+                        // 保存到localStorage（不刷新页面）
+                        localStorage.setItem('swagger_environments', JSON.stringify(environments));
+
+                        // 显示token信息
+                        tokenInfo.innerHTML =
+                            '<strong>Token获取成功:</strong><br>' +
+                            'AccessToken: ' + data.data.accessToken.substring(0, 30) + '...<br>' +
+                            'TokenType: ' + data.data.tokenType + '<br>' +
+                            'ExpiresIn: ' + data.data.expiresIn + '秒<br>' +
+                            'User: ' + data.data.user + '<br><br>' +
+                            '<strong>使用方法:</strong><br>' +
+                            '在请求头中添加: Authorization: Bearer ' + data.data.accessToken.substring(0, 20) + '...';
+
+                        showMessage('Token获取成功！', 'success');
+                        updateStatus();
+
+                        // 检查Swagger UI是否已初始化
+                        const swaggerContainer = document.getElementById('swagger-ui');
+                        if (swaggerContainer && swaggerContainer.innerHTML.trim() !== '') {
+                            // 如果已初始化，只更新请求拦截器中的token
+                            updateSwaggerToken();
+                        } else {
+                            // 如果未初始化，则初始化Swagger UI
+                            initSwagger();
+                        }
+                    } else {
+                        tokenInfo.innerHTML = '获取Token失败: ' + (data.msg || data.errorDescription || '未知错误');
+                        showMessage('Token获取失败: ' + (data.msg || '未知错误'), 'error');
+                    }
+                })
+                .catch(error => {
+                    tokenInfo.innerHTML = '获取Token出错: ' + error.message;
+                    showMessage('Token获取出错: ' + error.message, 'error');
+                });
+        }
+
+        // 更新Swagger UI中的Token（不刷新整个UI）
+        function updateSwaggerToken() {
+            // 这个函数会在下次API请求时自动使用新的token
+            // 因为requestInterceptor会从environments[currentEnv].accessToken读取
+            const tokenInfo = document.getElementById('token-info');
+            const currentToken = environments[currentEnv]?.accessToken;
+            if (currentToken) {
+                tokenInfo.innerHTML += '<br><br><strong style="color: #28a745;">✓ Token已更新，下次API请求将使用新Token</strong>';
+            }
+        }
+
+        // 复制Token到剪贴板
+        function copyToken() {
+            const accessToken = document.getElementById('accessToken').value;
+            if (!accessToken) {
+                showMessage('没有可复制的Token！', 'error');
+                return;
+            }
+
+            navigator.clipboard.writeText(accessToken).then(() => {
+                showMessage('Token已复制到剪贴板！', 'success');
+            }).catch(err => {
+                showMessage('复制失败: ' + err, 'error');
+            });
+        }
+
+        // 更新状态指示器
+        function updateStatus() {
+            const env = environments[currentEnv];
+            const statusDot = document.getElementById('status-dot');
+            const statusText = document.getElementById('status-text');
+
+            if (env.clientId && env.clientSecret && env.user) {
+                statusDot.className = 'status-dot active';
+                statusText.textContent = '凭证已保存 (' + env.name + ' - Key: ' + env.clientId + ', User: ' + env.user + ')';
+            } else {
+                statusDot.className = 'status-dot';
+                statusText.textContent = '未配置完整API凭证';
+            }
+        }
+
+        // 显示消息
+        function showMessage(message, type) {
+            const messageBox = document.createElement('div');
+            messageBox.style.position = 'fixed';
+            messageBox.style.top = '20px';
+            messageBox.style.right = '20px';
+            messageBox.style.padding = '15px 25px';
+            messageBox.style.borderRadius = '8px';
+            messageBox.style.color = 'white';
+            messageBox.style.fontWeight = 'bold';
+            messageBox.style.zIndex = '1000';
+            messageBox.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+            messageBox.style.transition = 'all 0.3s ease';
+            messageBox.style.opacity = '0';
+            messageBox.style.transform = 'translateY(-20px)';
+
+            if (type === 'success') {
+                messageBox.style.background = 'linear-gradient(45deg, #00b09b, #96c93d)';
+            } else {
+                messageBox.style.background = 'linear-gradient(45deg, #ff416c, #ff4b2b)';
+            }
+
+            messageBox.textContent = message;
+            document.body.appendChild(messageBox);
+
+            // 动画显示
+            setTimeout(() => {
+                messageBox.style.opacity = '1';
+                messageBox.style.transform = 'translateY(0)';
+            }, 10);
+
+            // 3秒后移除
+            setTimeout(() => {
+                messageBox.style.opacity = '0';
+                setTimeout(() => {
+                    document.body.removeChild(messageBox);
+                }, 300);
+            }, 3000);
+        }
+
+
+        // 初始化Swagger UI
+        function initSwagger() {
+            const accessToken = document.getElementById('accessToken').value;
+            const apiUrl = document.getElementById('apiUrl').value;
+            const currentLanguage = document.getElementById('langSelect').value;
+
+            // 清除旧实例
+            document.getElementById('swagger-ui').innerHTML = '';
+
+            // 更新token信息显示
+            const tokenInfo = document.getElementById('token-info');
+
+            // 初始化 Swagger
+            SwaggerUIBundle({
+                url: apiUrl,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIBundle.SwaggerUIStandalonePreset
+                ],
+                layout: "BaseLayout",
+                requestInterceptor: (req) => {
+                    // 获取当前环境的token和语言
+                    const currentToken = environments[currentEnv]?.accessToken || document.getElementById('accessToken').value;
+                    const currentLang = environments[currentEnv]?.language || document.getElementById('langSelect').value;
+
+                    // 添加语言头
+                    req.headers['X-Language'] = currentLang;
+
+                    if (!currentToken || req.url.includes(".json")) {
+                        const langText = currentLang === 'zh-CN' ?
+                            '<div style="line-height: 1.6;"><strong>JWT Token认证</strong><br><br>' +
+                            '<strong>认证流程</strong><br>' +
+                            '1. 通过/api/v1/auth/oauth2/token接口获取访问令牌<br>' +
+                            '2. 在请求头中添加Authorization: Bearer &lt;token&gt;<br><br>' +
+                            '<strong>Token获取方式</strong><br>' +
+                            '使用以下参数调用POST /api/v1/auth/oauth2/token接口:<br>' +
+                            'grantType: clientCredentials<br>' +
+                            'clientId: 您的Client Id<br>' +
+                            'clientSecret: 您的Client Secret<br>' +
+                            'user: 用户标识<br><br>' +
+                            '<strong>请求头要求</strong><br>' +
+                            '客户端需要在请求头中包含以下字段:<br>' +
+                            'Authorization: Bearer &lt;access_token&gt;<br>' +
+                            'X-Language: ' + currentLang + ' (当前选择的语言)<br><br>' +
+                            '<strong>Token信息</strong><br>' +
+                            'Token采用JWT格式，包含以下信息:<br>' +
+                            'jti: JWT Id<br>' +
+                            'iss: Issuer (令牌发行者)<br>' +
+                            'sub: Subject (令牌主题，即客户端Id)<br>' +
+                            'aud: Audience (令牌目标受众)<br>' +
+                            'iat: Issued At (令牌发行时间)<br>' +
+                            'exp: Expiration Time (令牌过期时间)<br>' +
+                            'user: 用户标识</div>' :
+                            '<div style="line-height: 1.6;"><strong>JWT Token Authentication</strong><br><br>' +
+                            '<strong>Authentication Flow</strong><br>' +
+                            '1. Get access token via /api/v1/auth/oauth2/token endpoint<br>' +
+                            '2. Add Authorization: Bearer &lt;token&gt; header to requests<br><br>' +
+                            '<strong>Token Acquisition</strong><br>' +
+                            'Call POST /api/v1/auth/oauth2/token with parameters:<br>' +
+                            'grantType: clientCredentials<br>' +
+                            'clientId: Your Client Id<br>' +
+                            'clientSecret: Your Client Secret<br>' +
+                            'user: User identifier<br><br>' +
+                            '<strong>Required Headers</strong><br>' +
+                            'Client should include following headers:<br>' +
+                            'Authorization: Bearer &lt;access_token&gt;<br>' +
+                            'X-Language: ' + currentLang + ' (selected language)<br><br>' +
+                            '<strong>Token Information</strong><br>' +
+                            'Token uses JWT format with following information:<br>' +
+                            'jti: JWT Id<br>' +
+                            'iss: Issuer (token issuer)<br>' +
+                            'sub: Subject (token subject, client Id)<br>' +
+                            'aud: Audience (token audience)<br>' +
+                            'iat: Issued At (token issue time)<br>' +
+                            'exp: Expiration Time (token expiration)<br>' +
+                            'user: User identifier</div>';
+
+                        tokenInfo.innerHTML = langText;
+                        return req;
+                    }
+
+                    // 添加Authorization头
+                    req.headers['Authorization'] = 'Bearer ' + currentToken;
+
+                    // 自动填充Swagger UI中的token输入框
+                    try {
+                        // 查找Swagger UI中所有placeholder为"token"的输入框并填充
+                        const swaggerTokenInputs = document.querySelectorAll('input[placeholder="token"]');
+                        swaggerTokenInputs.forEach(input => {
+                            if (!input.value) {
+                                input.value = currentToken;
+                                // 触发事件确保Swagger UI捕获到值
+                                input.dispatchEvent(new Event('input', { bubbles: true }));
+                                input.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        });
+
+                        // 查找Swagger UI中所有可能的Authorization输入框并填充
+                        const authInputs = document.querySelectorAll('input[placeholder*="Author"], input[aria-label*="Author"]');
+                        authInputs.forEach(input => {
+                            if (!input.value) {
+                                input.value = 'Bearer ' + currentToken;
+                                // 触发事件确保Swagger UI捕获到值
+                                input.dispatchEvent(new Event('input', { bubbles: true }));
+                                input.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        });
+                    } catch (e) {
+                        console.warn('自动填充Swagger UI token输入框时出错:', e);
+                    }
+
+                    // 更新token信息显示（根据当前语言）
+                    const langText = currentLang === 'zh-CN' ?
+                        '<strong>请求已添加认证头:</strong><br>' +
+                        'Authorization: Bearer ********<br>' +
+                        'X-Language: ' + currentLang + '<br><br>' +
+                        '<strong>Token信息:</strong><br>' +
+                        'Token已添加到请求头中，语言设置为: ' + (currentLang === 'zh-CN' ? '中文' : 'English') :
+                        '<strong>Authentication Headers Added:</strong><br>' +
+                        'Authorization: Bearer ********<br>' +
+                        'X-Language: ' + currentLang + '<br><br>' +
+                        '<strong>Token Information:</strong><br>' +
+                        'Token added to request headers, language set to: ' + (currentLang === 'zh-CN' ? 'Chinese' : 'English');
+
+                    tokenInfo.innerHTML = langText;
+
+                    return req;
+                },
+                onComplete: function () {
+                    // Swagger UI初始化完成
+                }
+            });
+        }
+
+        // 页面加载时初始化
+        window.onload = function () {
+            loadCredentials();
+            // 自动获取token（如果当前环境有凭证但没有token）
+            const env = environments[currentEnv];
+            if (env.clientId && env.clientSecret && env.user) {
+                if (env.accessToken) {
+                    // 如果有token，直接填充并初始化Swagger
+                    document.getElementById('accessToken').value = env.accessToken;
+                    initSwagger();
+                } else {
+                    // 如果有凭证但没有token，自动获取
+                    setTimeout(() => {
+                        getToken();
+                    }, 500);
+                }
+            }
+        };
+    </script>
+</body>
+
+</html>

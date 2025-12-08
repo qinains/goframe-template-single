@@ -1,0 +1,44 @@
+[Unit]
+Description=dev-goframe-template-single
+After=network.target
+
+[Service]
+Type=simple
+User=www
+Group=www
+WorkingDirectory=/opt/dev-goframe-template-single/
+
+# 资源限制
+MemoryLimit=1G
+CPUQuota=150%
+TasksMax=500
+
+# 安全加固选项
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/opt/dev-goframe-template-single/log /opt/dev-goframe-template-single/data /opt/dev-goframe-template-single/etc
+ProtectHome=true
+RemoveIPC=true
+RestrictRealtime=true
+RestrictSUIDSGID=true
+
+# 文件权限掩码
+UMask=0027
+
+# 确保目录存在（由root部署，不需要每次创建）
+# 注意：目录创建和权限设置在部署阶段由root完成
+
+# Go应用启动命令
+ExecStart=/opt/dev-goframe-template-single/bin/dev-goframe-template-single --gf.gcfg.file=/opt/dev-goframe-template-single/etc/config.dev.yaml
+
+# 重启策略
+Restart=always
+RestartSec=10
+StartLimitBurst=5
+
+# 环境变量
+Environment=LANG=zh_CN.UTF-8
+
+[Install]
+WantedBy=multi-user.target

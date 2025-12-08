@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: goframe-template-single
+  labels:
+    app: goframe-template-single
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: goframe-template-single
+  template:
+    metadata:
+      labels:
+        app: goframe-template-single
+    spec:
+      containers:
+        - name : main
+          image: goframe-template-single
+          imagePullPolicy: Always
+

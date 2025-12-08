@@ -1,0 +1,167 @@
+{
+  "version": "2.0",
+  "description": "Node.js项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": true,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "node": {
+      "name": "Node.js项目",
+      "description": "Node.js后端项目",
+      "detection": {
+        "files": ["package.json"],
+        "exclude": ["react", "vue"],
+        "keywords": ["Node.js", "Express", "Koa"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "node-linter",
+            "enabled": true
+          },
+          {
+            "type": "linter",
+            "name": "typescript-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "node-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "node-build"
+          },
+          {
+            "type": "reminder",
+            "name": "node-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "node-linter": {
+      "name": "Node.js代码检查",
+      "patterns": ["*.js"],
+      "rules": [
+        {
+          "name": "Console检查",
+          "pattern": "console\\.(log|error|warn)",
+          "type": "simplePattern",
+          "message": "发现 console 使用，生产环境请移除"
+        },
+        {
+          "name": "回调地狱检查",
+          "pattern": "\\s*}\\s*\\);\\s*\\)",
+          "type": "simplePattern",
+          "message": "检测到深层嵌套回调，建议使用 async/await"
+        },
+        {
+          "name": "Var声明检查",
+          "pattern": "\\bvar\\s+",
+          "type": "simplePattern",
+          "message": "建议使用 let 或 const 代替 var"
+        }
+      ]
+    },
+    "typescript-linter": {
+      "name": "TypeScript代码检查",
+      "patterns": ["*.ts"],
+      "rules": [
+        {
+          "name": "Any类型检查",
+          "pattern": ":\\s*any[\\[\\];,]",
+          "type": "simplePattern",
+          "message": "避免使用 any 类型，建议使用具体类型"
+        },
+        {
+          "name": "类型导入",
+          "pattern": "import.*require\\(",
+          "type": "simplePattern",
+          "message": "TypeScript 中建议使用 import 语法"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "node-checks": {
+      "name": "Node.js项目检查",
+      "commands": [
+        {
+          "name": "语法检查",
+          "command": "node",
+          "args": ["-c", "{file}"],
+          "ignoreError": false
+        }
+      ]
+    },
+    "node-build": {
+      "name": "Node.js构建检查",
+      "commands": [
+        {
+          "name": "依赖安全审计",
+          "command": "npm",
+          "args": ["audit"],
+          "ignoreError": true
+        },
+        {
+          "name": "代码风格检查",
+          "command": "npm",
+          "args": ["run", "lint"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "单元测试",
+          "command": "npm",
+          "args": ["test"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "node-best-practices": {
+      "name": "Node.js最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "异步编程",
+          "items": [
+            "优先使用 async/await",
+            "正确处理错误",
+            "避免回调地狱"
+          ]
+        },
+        {
+          "title": "安全性",
+          "items": [
+            "验证所有输入",
+            "使用 HTTPS",
+            "避免 SQL 注入"
+          ]
+        },
+        {
+          "title": "性能",
+          "items": [
+            "使用流处理大文件",
+            "合理使用缓存",
+            "避免阻塞事件循环"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "version": "2.0",
+  "description": "Rust项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": false,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "rust": {
+      "name": "Rust项目",
+      "description": "Rust系统编程项目",
+      "detection": {
+        "files": ["Cargo.toml"],
+        "keywords": ["Rust"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "rust-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "rust-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "cargo-build"
+          },
+          {
+            "type": "reminder",
+            "name": "rust-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "rust-linter": {
+      "name": "Rust代码检查",
+      "patterns": ["*.rs"],
+      "rules": [
+        {
+          "name": "Unsafe检查",
+          "pattern": "unsafe\\s+",
+          "type": "simplePattern",
+          "message": "发现 unsafe 代码块，请确保安全"
+        },
+        {
+          "name": "Panic检查",
+          "pattern": "\\bpanic!\\(",
+          "type": "simplePattern",
+          "message": "发现 panic!，建议使用 Result 处理错误"
+        },
+        {
+          "name": "Unwrap检查",
+          "pattern": "\\.unwrap\\(",
+          "type": "simplePattern",
+          "message": "发现 .unwrap()，建议使用 ? 或 match"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "rust-checks": {
+      "name": "Rust代码检查",
+      "commands": [
+        {
+          "name": "格式检查",
+          "command": "rustfmt",
+          "args": ["--check", "{file}"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "cargo-build": {
+      "name": "Cargo构建检查",
+      "commands": [
+        {
+          "name": "编译检查",
+          "command": "cargo",
+          "args": ["check"],
+          "ignoreError": false
+        },
+        {
+          "name": "Clippy检查",
+          "command": "cargo",
+          "args": ["clippy"],
+          "ignoreError": true
+        },
+        {
+          "name": "测试运行",
+          "command": "cargo",
+          "args": ["test"],
+          "ignoreError": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "rust-best-practices": {
+      "name": "Rust最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "错误处理",
+          "items": [
+            "使用 Result 和 Option",
+            "避免使用 panic!",
+            "合理使用 ? 操作符"
+          ]
+        },
+        {
+          "title": "内存安全",
+          "items": [
+            "最小化 unsafe 代码",
+            "使用生命周期标注",
+            "遵循所有权规则"
+          ]
+        },
+        {
+          "title": "性能",
+          "items": [
+            "使用迭代器而不是循环",
+            "合理使用引用和借用",
+            "避免不必要的克隆"
+          ]
+        }
+      ]
+    }
+  }
+}

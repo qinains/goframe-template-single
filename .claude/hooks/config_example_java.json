@@ -1,0 +1,158 @@
+{
+  "version": "2.0",
+  "description": "Java项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": false,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "java": {
+      "name": "Java项目",
+      "description": "Java/Spring项目",
+      "detection": {
+        "files": ["pom.xml", "build.gradle"],
+        "keywords": ["Java", "Spring", "Maven", "Gradle"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "java-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "java-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "java-build"
+          },
+          {
+            "type": "reminder",
+            "name": "java-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "java-linter": {
+      "name": "Java代码检查",
+      "patterns": ["*.java"],
+      "rules": [
+        {
+          "name": "TODO检查",
+          "pattern": "TODO|FIXME|XXX",
+          "type": "simplePattern",
+          "message": "发现 TODO 或 FIXME 注释"
+        },
+        {
+          "name": "System.out检查",
+          "pattern": "System\\.out\\.",
+          "type": "simplePattern",
+          "message": "发现 System.out，建议使用日志框架"
+        },
+        {
+          "name": "空catch块",
+          "pattern": "catch\\s*\\([^)]+\\)\\s*\\{\\s*\\}",
+          "type": "simplePattern",
+          "message": "空的 catch 块，应该至少记录日志"
+        },
+        {
+          "name": "Hardcode密码",
+          "pattern": "(password|pwd)\\s*=\\s*\"[^\"]+\"",
+          "type": "simplePattern",
+          "message": "检测到硬编码的密码"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "java-checks": {
+      "name": "Java语法检查",
+      "commands": [
+        {
+          "name": "编译检查",
+          "command": "javac",
+          "args": ["-cp", ".", "{file}"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "java-build": {
+      "name": "Java项目构建",
+      "commands": [
+        {
+          "name": "Maven编译",
+          "command": "mvn",
+          "args": ["compile"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "Gradle编译",
+          "command": "gradle",
+          "args": ["build"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "运行测试",
+          "command": "mvn",
+          "args": ["test"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "java-best-practices": {
+      "name": "Java最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "代码规范",
+          "items": [
+            "遵循 Google Java Style Guide",
+            "使用有意义的变量名",
+            "避免魔法数字和字符串"
+          ]
+        },
+        {
+          "title": "异常处理",
+          "items": [
+            "使用具体的异常类型",
+            "不要忽略异常",
+            "使用 try-with-resources"
+          ]
+        },
+        {
+          "title": "性能",
+          "items": [
+            "合理使用 String",
+            "选择合适的集合类型",
+            "避免过早优化"
+          ]
+        },
+        {
+          "title": "安全",
+          "items": [
+            "验证输入参数",
+            "使用 PreparedStatement",
+            "避免敏感信息泄露"
+          ]
+        }
+      ]
+    }
+  }
+}

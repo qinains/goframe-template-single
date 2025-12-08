@@ -1,0 +1,168 @@
+{
+  "version": "2.0",
+  "description": "React项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": true,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "react": {
+      "name": "React项目",
+      "description": "React + TypeScript项目",
+      "detection": {
+        "files": ["package.json", "tsconfig.json"],
+        "patterns": ["react", "React"],
+        "keywords": ["React", "JSX", "TypeScript"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "react-linter",
+            "enabled": true
+          },
+          {
+            "type": "linter",
+            "name": "typescript-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "type-check"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "react-build"
+          },
+          {
+            "type": "reminder",
+            "name": "react-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "react-linter": {
+      "name": "React代码检查",
+      "patterns": ["*.jsx", "*.tsx"],
+      "rules": [
+        {
+          "name": "Hook使用检查",
+          "pattern": "useState|useEffect|useContext",
+          "type": "simplePattern",
+          "message": "发现 React Hook 使用"
+        },
+        {
+          "name": "Props类型检查",
+          "pattern": "interface.*Props",
+          "type": "simplePattern",
+          "message": "组件 Props 类型定义良好"
+        },
+        {
+          "name": "依赖数组检查",
+          "pattern": "useEffect\\([^,]*,\\s*\\[\\]\\)",
+          "type": "simplePattern",
+          "message": "useEffect 使用空依赖数组"
+        }
+      ]
+    },
+    "typescript-linter": {
+      "name": "TypeScript代码检查",
+      "patterns": ["*.ts", "*.tsx"],
+      "rules": [
+        {
+          "name": "Any类型检查",
+          "pattern": ":\\s*any[\\[\\];,]",
+          "type": "simplePattern",
+          "message": "避免使用 any 类型，建议使用具体类型"
+        },
+        {
+          "name": "Console检查",
+          "pattern": "console\\.(log|error|warn)",
+          "type": "simplePattern",
+          "message": "生产环境应移除 console 语句"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "type-check": {
+      "name": "TypeScript类型检查",
+      "commands": [
+        {
+          "name": "类型检查",
+          "command": "tsc",
+          "args": ["--noEmit"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    },
+    "react-build": {
+      "name": "React项目构建",
+      "commands": [
+        {
+          "name": "依赖检查",
+          "command": "npm",
+          "args": ["audit"],
+          "ignoreError": true
+        },
+        {
+          "name": "代码检查",
+          "command": "npm",
+          "args": ["run", "lint"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "构建测试",
+          "command": "npm",
+          "args": ["run", "build"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "react-best-practices": {
+      "name": "React最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "组件设计",
+          "items": [
+            "使用函数组件和 Hooks",
+            "组件名使用 PascalCase",
+            "保持组件单一职责"
+          ]
+        },
+        {
+          "title": "性能优化",
+          "items": [
+            "使用 React.memo 避免不必要渲染",
+            "合理使用 useMemo 和 useCallback",
+            "代码分割和懒加载"
+          ]
+        },
+        {
+          "title": "状态管理",
+          "items": [
+            "优先使用本地状态",
+            "复杂状态使用 Context 或 Redux",
+            "避免过度提升状态"
+          ]
+        }
+      ]
+    }
+  }
+}

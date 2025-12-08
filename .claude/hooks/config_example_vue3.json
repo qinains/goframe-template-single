@@ -1,0 +1,167 @@
+{
+  "version": "2.0",
+  "description": "Vue3项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": true,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "vue": {
+      "name": "Vue3项目",
+      "description": "Vue3 + TypeScript项目",
+      "detection": {
+        "files": ["package.json", "vite.config.ts", "tsconfig.json"],
+        "patterns": ["vue", "vue@3"],
+        "keywords": ["Vue", "TypeScript"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "vue-linter",
+            "enabled": true
+          },
+          {
+            "type": "linter",
+            "name": "typescript-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "type-check"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "vue-build"
+          },
+          {
+            "type": "reminder",
+            "name": "vue-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "vue-linter": {
+      "name": "Vue代码检查",
+      "patterns": ["*.vue"],
+      "rules": [
+        {
+          "name": "Script Setup检查",
+          "pattern": "<script setup",
+          "type": "simplePattern",
+          "message": "建议使用 Vue3 Composition API"
+        },
+        {
+          "name": "DefineProps检查",
+          "pattern": "defineProps",
+          "type": "simplePattern",
+          "message": "正确使用 defineProps 定义组件属性"
+        },
+        {
+          "name": "DefineEmits检查",
+          "pattern": "defineEmits",
+          "type": "simplePattern",
+          "message": "正确使用 defineEmits 定义组件事件"
+        }
+      ]
+    },
+    "typescript-linter": {
+      "name": "TypeScript代码检查",
+      "patterns": ["*.ts", "*.tsx"],
+      "rules": [
+        {
+          "name": "Any类型检查",
+          "pattern": ":\\s*any[\\[\\];,]",
+          "type": "simplePattern",
+          "message": "避免使用 any 类型，建议使用具体类型"
+        },
+        {
+          "name": "Console检查",
+          "pattern": "console\\.(log|error|warn)",
+          "type": "simplePattern",
+          "message": "生产环境应移除 console 语句"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "type-check": {
+      "name": "TypeScript类型检查",
+      "commands": [
+        {
+          "name": "类型检查",
+          "command": "vue-tsc",
+          "args": ["--noEmit"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "vue-build": {
+      "name": "Vue项目构建",
+      "commands": [
+        {
+          "name": "依赖检查",
+          "command": "npm",
+          "args": ["audit"],
+          "ignoreError": true
+        },
+        {
+          "name": "代码检查",
+          "command": "npm",
+          "args": ["run", "lint"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "构建测试",
+          "command": "npm",
+          "args": ["run", "build"],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "vue-best-practices": {
+      "name": "Vue3最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "组件设计",
+          "items": [
+            "使用 Composition API",
+            "组件名使用 PascalCase",
+            "Props 定义要详细"
+          ]
+        },
+        {
+          "title": "性能优化",
+          "items": [
+            "合理使用 v-if 和 v-show",
+            "使用 computed 代替方法",
+            "懒加载组件和路由"
+          ]
+        },
+        {
+          "title": "TypeScript",
+          "items": [
+            "为所有 props 定义类型",
+            "使用接口定义数据结构",
+            "避免使用 any 类型"
+          ]
+        }
+      ]
+    }
+  }
+}

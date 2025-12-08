@@ -1,0 +1,81 @@
+{
+  "makefile.configureOnOpen": true,
+  "go.lintTool": "golangci-lint",
+  "go.lintFlags": ["--fast", "--fix"],
+  "emeraldwalk.runonsave": {
+    "commands": [
+      {
+        "match": "internal/logic/*.go",
+        "isAsync": true,
+        "cmd": "gf gen service --dir internal/logic"
+      },
+      {
+        "match": "api/*.go",
+        "isAsync": true,
+        "cmd": "gf gen ctrl -s api -d internal/controller"
+      },
+      {
+        "match": "internal/consts/*consts.go",
+        "isAsync": true,
+        "cmd": "gf gen enums --dir internal/consts"
+      },
+      {
+        "match": "internal/proto/*proto.go",
+        "isAsync": true,
+        "cmd": "gf gen pb --dir internal/proto"
+      }
+    ]
+  },
+  "cSpell.words": [
+    "Beltran",
+    "bizctx",
+    "casbin",
+    "Cmaquarium",
+    "Conserveturtles",
+    "consts",
+    "douyin",
+    "excelize",
+    "gcache",
+    "gclient",
+    "gcmd",
+    "gconv",
+    "gcron",
+    "gctx",
+    "gerror",
+    "gfile",
+    "ghttp",
+    "gjson",
+    "gmap",
+    "gmeta",
+    "gmode",
+    "gogf",
+    "googlemaps",
+    "goquery",
+    "govatar",
+    "gregex",
+    "gstr",
+    "gtag",
+    "gtime",
+    "gutil",
+    "gvar",
+    "hailaz",
+    "iframe",
+    "Jsons",
+    "kuaishou",
+    "microhei",
+    "mojocn",
+    "Newf",
+    "Ocearch",
+    "openapi",
+    "Penguintracking",
+    "Polarbearsinternational",
+    "Puerkito",
+    "shipinhao",
+    "toutiao",
+    "ucsc",
+    "wechat",
+    "Wrapf",
+    "xiaohongshu",
+    "xuri"
+  ]
+}

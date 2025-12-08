@@ -1,0 +1,37 @@
+
+# CLI tool, only in development environment.
+# https://goframe.org/docs/cli
+gfcli:
+  gen:
+    dao:
+      # - link: "sqlite:./data/goframe_template_single.db"
+      - link: "mysql:root:11111111@tcp(127.0.0.1:3306)/goframe_template_single?charset=utf8mb4&parseTime=true&loc=Local"
+        stdTime: true
+        descriptionTag: true
+    enums:
+      src:  "."
+      path: "internal/boot/boot_enums.go"
+      prefixes:
+        - "goframe-template-single"
+
+  # 修复 fsnotify 监控太多文件报错问题
+  run:
+    watchPaths:
+      - api,internal,manifest,resource/public,resource/template,utility,main.go
+
+  docker:
+    build: "-a amd64 -s linux -p temp -ew"
+    tagPrefixes:
+      - my.image.pub/my-app
+
+  build:
+    name:      "goframe-template-single"
+    arch:      "amd64,arm64"
+    system:    "linux,darwin,windows"
+    mod:       "none"
+    cgo:       0
+    packSrc:   "manifest/config,manifest/i18n,resource/public,resource/template"
+    version:   ""
+    path:    "bin"
+    extra:     ""
+    dumpEnv:   true

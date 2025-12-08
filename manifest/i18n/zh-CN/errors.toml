@@ -1,0 +1,218 @@
+# 错误消息翻译 - 中文
+# 通用错误
+"common.success" = "操作成功"
+"common.error" = "操作失败"
+"common.failed" = "操作失败"
+"common.invalidParams" = "请求参数错误"
+"common.notFound" = "资源未找到"
+"common.alreadyExists" = "资源已存在"
+"common.permissionDenied" = "权限被拒绝"
+"common.internalError" = "系统内部错误"
+
+# 认证相关
+"auth.loginSuccess" = "登录成功"
+"auth.loginFailed" = "登录失败"
+"auth.usernameRequired" = "用户名不能为空"
+"auth.passwordRequired" = "密码不能为空"
+"auth.invalidCredentials" = "用户名/邮箱/手机号或密码错误"
+"auth.userNotFound" = "用户不存在"
+"auth.userDisabled" = "用户已被禁用"
+"auth.tokenExpired" = "登录已过期，请重新登录"
+"auth.tokenInvalid" = "无效的登录令牌"
+"auth.registerSuccess" = "注册成功"
+"auth.usernameExists" = "用户名已存在"
+"auth.emailExists" = "邮箱已存在"
+
+# 用户相关
+"user.createSuccess" = "用户创建成功"
+"user.updateSuccess" = "用户更新成功"
+"user.deleteSuccess" = "用户删除成功"
+"user.notFound" = "用户不存在"
+"user.alreadyExists" = "用户已存在"
+
+# 角色相关
+"role.createSuccess" = "角色创建成功"
+"role.updateSuccess" = "角色更新成功"
+"role.deleteSuccess" = "角色删除成功"
+"role.notFound" = "角色不存在"
+"role.alreadyExists" = "角色已存在"
+
+# 权限相关
+"permission.checkSuccess" = "权限检查成功"
+"permission.checkFailed" = "权限检查失败"
+"permission.denied" = "权限不足"
+
+# Casbin相关
+"casbin.initSuccess" = "Casbin初始化成功"
+"casbin.initFailed" = "Casbin初始化失败"
+"casbin.policyAdded" = "策略添加成功"
+"casbin.policyRemoved" = "策略移除成功"
+"casbin.policyExists" = "策略已存在"
+
+# 配置相关
+"config.getSuccess" = "配置获取成功"
+"config.setSuccess" = "配置设置成功"
+"config.deleteSuccess" = "配置删除成功"
+"config.cacheCleared" = "配置缓存已清除"
+"config.keyRequired" = "配置键不能为空"
+"config.groupRequired" = "配置组不能为空"
+
+# 邮件相关
+"email.sendSuccess" = "邮件发送成功"
+"email.sendFailed" = "邮件发送失败"
+"email.verificationCodeSent" = "验证码已发送到您的邮箱"
+"email.verificationCodeExpired" = "邮箱验证码已过期"
+"email.verificationCodeInvalid" = "邮箱验证码无效"
+"email.sendTooFrequently" = "邮件发送过于频繁，请稍后再试"
+"email.tooManyFailures" = "邮箱验证失败次数过多"
+"email.configIncomplete" = "邮件配置不完整"
+"email.configNotFound" = "邮件配置不存在"
+"email.getConfigFailed" = "获取邮件配置失败"
+"email.checkConfigFailed" = "检查邮件配置失败"
+"email.templateRenderFailed" = "邮件模板渲染失败"
+"email.disabled" = "邮件服务已禁用"
+
+# 短信相关
+"sms.sendSuccess" = "短信发送成功"
+"sms.sendFailed" = "短信发送失败"
+"sms.verificationCodeSent" = "验证码已发送到您的手机"
+"sms.verificationCodeExpired" = "短信验证码已过期"
+"sms.verificationCodeInvalid" = "短信验证码无效"
+"sms.sendTooFrequently" = "短信发送过于频繁，请稍后再试"
+"sms.tooManyFailures" = "短信验证失败次数过多"
+"sms.configIncomplete" = "短信配置不完整"
+"sms.configNotFound" = "短信配置不存在"
+"sms.getConfigFailed" = "获取短信配置失败"
+"sms.checkConfigFailed" = "检查短信配置失败"
+"sms.disabled" = "短信服务已禁用"
+
+# 产品相关
+"Product insufficient stock" = "商品库存不足"
+"Product not found" = "商品未找到"
+"Product disabled" = "商品已下架"
+"Product SKU not found" = "商品SKU未找到"
+"Product create failed" = "商品创建失败"
+"Product update failed" = "商品更新失败"
+"Invalid parameter" = "无效参数"
+"Product status invalid" = "商品状态无效"
+"Product out of stock" = "商品缺货"
+"Product code exists" = "商品编码已存在"
+"Product category not found" = "商品分类未找到"
+"Product business type invalid" = "商品业务类型无效"
+"Product delete forbidden" = "商品删除被禁止"
+"Product not available" = "商品不可用"
+
+# 购物车相关
+"Add to cart failed" = "添加购物车失败"
+"Cart item not found" = "购物车项目未找到"
+"Cart permission denied" = "购物车权限被拒绝"
+"Cart item added failed" = "购物车项目添加失败"
+"Cart item update failed" = "购物车项目更新失败"
+"Cart item remove failed" = "购物车项目移除失败"
+"Cart clear failed" = "清空购物车失败"
+"Cart list failed" = "购物车列表获取失败"
+"Cart create failed" = "创建购物车失败"
+"Cart not found" = "购物车未找到"
+"Cart calculate failed" = "购物车计算失败"
+"Cart update failed" = "购物车更新失败"
+
+# 优惠券相关
+"Coupon not found" = "优惠券未找到"
+"Coupon apply failed" = "优惠券应用失败"
+"Coupon expired" = "优惠券已过期"
+"Coupon already used" = "优惠券已使用"
+"Coupon usage limit reached" = "优惠券使用次数已达上限"
+"Coupon exhausted" = "优惠券已发完"
+
+# OAuth2相关
+"Invalid client credentials" = "无效的客户端凭据"
+"Unsupported grant type" = "不支持的授权类型"
+"Invalid request" = "无效的请求"
+"Invalid scope" = "无效的作用域"
+
+# 权限相关
+"Permission not found" = "权限不存在"
+"Policy already exists" = "策略已存在"
+"Role already exists" = "角色已存在"
+"Casbin initialization failed" = "Casbin初始化失败"
+"Role not found" = "角色不存在"
+
+# 支付相关
+"Payment not found" = "支付记录未找到"
+"Payment order not found" = "支付订单未找到"
+"Payment process failed" = "支付处理失败"
+"Refund failed" = "退款失败"
+"Payment timeout" = "支付超时"
+"Payment cancel failed" = "支付取消失败"
+"Payment configuration error" = "支付配置错误"
+
+# 订单相关
+"Order create failed" = "订单创建失败"
+"Order not found" = "订单未找到"
+
+# 系统相关
+"System error" = "系统错误"
+
+# GoFrame 标准错误码
+"Invalid Parameter" = "无效参数"
+"Internal Server Error" = "系统内部错误"
+"Not Found" = "资源未找到"
+"Not Authorized" = "未授权"
+"Unknown" = "未知错误"
+
+# 定时任务相关
+"cron.taskNotFound" = "定时任务不存在"
+"cron.taskStartFailed" = "定时任务启动失败"
+"cron.taskStopFailed" = "定时任务停止失败"
+"cron.taskAlreadyRunning" = "定时任务已在运行"
+"cron.taskNotRunning" = "定时任务未运行"
+"cron.taskDisabled" = "定时任务已禁用，无法执行"
+"cron.taskTypeUnknown" = "未知任务类型"
+
+# 支付相关
+"payment.configIncomplete" = "支付配置不完整"
+"payment.recordNotFound" = "支付记录不存在"
+"payment.statusInvalid" = "当前支付状态不允许退款"
+"payment.refundAmountInvalid" = "退款金额不能大于支付金额"
+"payment.orderMismatch" = "订单号不匹配"
+"payment.methodNotSupported" = "不支持的支付方式"
+"payment.providerNotSupported" = "不支持的支付提供商"
+"payment.refundNotSupported" = "退款功能暂未开放，请联系客服处理退款"
+"payment.signatureInvalid" = "支付签名验证失败"
+"payment.webhookFailed" = "Webhook签名验证失败"
+
+# 用户认证相关
+"user.notLoggedIn" = "用户未登录"
+"admin.notLoggedIn" = "管理员未登录"
+"auth.verificationCodeExpired" = "验证码已过期或不存在"
+"auth.verificationCodeInvalid" = "验证码错误"
+"auth.verificationCodeTooFrequent" = "验证码发送过于频繁，请稍后再试"
+"auth.verificationCodeTooManyFailures" = "验证失败次数过多，请稍后再试"
+
+# 库存预警相关
+"inventory.alertNotFound" = "库存预警不存在"
+"inventory.noAlertSelected" = "请选择要处理的预警"
+"inventory.alertInfoNotFound" = "预警信息不存在"
+
+# 配置相关
+"config.keyEmpty" = "配置键名不能为空"
+"config.groupEmpty" = "配置组名不能为空"
+
+# 促销活动相关
+"promotion.notFound" = "促销活动不存在"
+"promotion.inputEmpty" = "输入参数不能为空"
+"promotion.productIdEmpty" = "商品ID不能为空"
+
+# 通用业务相关
+"common.targetTypeNotSupported" = "不支持的目标类型"
+"shipping.companyNotSupported" = "不支持的物流公司"
+"shipping.recordNotFound" = "物流记录不存在"
+"dataQuality.typeNotSupported" = "不支持的数据质量问题类型"
+"i18n.translationDataNotFound" = "翻译数据不存在"
+
+# 带占位符的翻译示例
+"user.welcome" = "欢迎 {1}，您已成功登录系统"
+"product.stock.low" = "商品 {1} 库存不足，当前库存：{2}"
+"order.created" = "订单 {1} 创建成功，预计 {2} 天内送达"
+"validation.failed" = "{1} 字段验证失败：{2}"
+"password.requirement" = "密码长度必须为 {1}-{2} 位"

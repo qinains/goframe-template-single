@@ -1,0 +1,164 @@
+{
+  "version": "2.0",
+  "description": "C/C++项目配置示例",
+  "features": {
+    "sessionTracking": true,
+    "typeScriptCheck": false,
+    "fileAnalysis": true,
+    "gitIntegration": true,
+    "errorCaching": true,
+    "multiRepo": false,
+    "contentAnalysis": true,
+    "buildAnalysis": true
+  },
+  "projectTypes": {
+    "cpp": {
+      "name": "C/C++项目",
+      "description": "C/C++项目",
+      "detection": {
+        "files": ["CMakeLists.txt", "Makefile", "*.pro"],
+        "keywords": ["C++", "C", "CMake", "Makefile"]
+      },
+      "hooks": {
+        "PostToolUse": [
+          {
+            "type": "linter",
+            "name": "cpp-linter",
+            "enabled": true
+          },
+          {
+            "type": "command",
+            "name": "cpp-checks"
+          }
+        ],
+        "Stop": [
+          {
+            "type": "command",
+            "name": "cpp-build"
+          },
+          {
+            "type": "reminder",
+            "name": "cpp-best-practices"
+          }
+        ]
+      }
+    }
+  },
+  "linters": {
+    "cpp-linter": {
+      "name": "C/C++代码检查",
+      "patterns": ["*.cpp", "*.c", "*.h", "*.hpp"],
+      "rules": [
+        {
+          "name": "TODO检查",
+          "pattern": "TODO|FIXME|XXX|HACK",
+          "type": "simplePattern",
+          "message": "发现 TODO 或 FIXME 注释"
+        },
+        {
+          "name": "内存泄漏检查",
+          "pattern": "new\\s+\\w+",
+          "type": "simplePattern",
+          "message": "发现 new 操作，确保有对应的 delete"
+        },
+        {
+          "name": "Malloc检查",
+          "pattern": "malloc\\(",
+          "type": "simplePattern",
+          "message": "发现 malloc，确保有对应的 free"
+        },
+        {
+          "name": "Printf检查",
+          "pattern": "printf\\(",
+          "type": "simplePattern",
+          "message": "发现 printf，考虑使用更安全的输出函数"
+        },
+        {
+          "name": "Raw指针检查",
+          "pattern": "\\w+\\s*\\*\\s*\\w+",
+          "type": "simplePattern",
+          "message": "发现原始指针，考虑使用智能指针"
+        }
+      ]
+    }
+  },
+  "commands": {
+    "cpp-checks": {
+      "name": "C/C++语法检查",
+      "commands": [
+        {
+          "name": "编译检查",
+          "command": "g++",
+          "args": ["-c", "-Wall", "{file}"],
+          "ignoreError": true
+        }
+      ]
+    },
+    "cpp-build": {
+      "name": "C/C++项目构建",
+      "commands": [
+        {
+          "name": "CMake构建",
+          "command": "cmake",
+          "args": ["--build", "."],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "Make构建",
+          "command": "make",
+          "args": [],
+          "ignoreError": true,
+          "skipIfMissing": true
+        },
+        {
+          "name": "静态检查",
+          "command": "cppcheck",
+          "args": ["--enable=all", "."],
+          "ignoreError": true,
+          "skipIfMissing": true
+        }
+      ]
+    }
+  },
+  "reminders": {
+    "cpp-best-practices": {
+      "name": "C/C++最佳实践提醒",
+      "type": "structured",
+      "sections": [
+        {
+          "title": "内存管理",
+          "items": [
+            "使用 RAII 原则",
+            "优先使用智能指针",
+            "避免手动内存管理"
+          ]
+        },
+        {
+          "title": "代码安全",
+          "items": [
+            "使用 snprintf 而不是 sprintf",
+            "避免缓冲区溢出",
+            "初始化所有变量"
+          ]
+        },
+        {
+          "title": "性能",
+          "items": [
+            "合理使用 const",
+            "优先使用引用而不是拷贝",
+            "避免不必要的虚函数"
+          ]
+        },
+        {
+          "title": "现代C++",
+          "items": [
+            "使用 nullptr 而不是 NULL",
+            "使用范围 for 循环",
+            "使用 auto 和 decltype"
+          ]
+        }
+      ]
+    }
+  }
+}
